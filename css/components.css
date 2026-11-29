@@ -99,19 +99,27 @@ body { margin: 0; font-family: var(--font-body); font-weight: 400; -webkit-font-
 .ak-back .ak-icon { transition: transform var(--duration-fast) var(--ease-standard); }
 .ak-back:hover .ak-icon { transform: translateX(-3px); }
 
+/* ---------- Name (website header) ---------- */
+/* The one everyday use of Snaga Unicase Display: Archana's name at the top of the sidebar. */
+.ak-name { display: block; margin: 0; color: var(--text-strong); font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 0.95; text-decoration: none; overflow-wrap: normal; }
+a.ak-name:hover { color: var(--text-strong); }
+
 /* ---------- SectionHeading ---------- */
 .ak-heading { display: flex; flex-direction: column; gap: var(--space-3); }
 .ak-heading__eyebrow { margin: 0; color: var(--accent-soft); font-family: var(--font-body); font-size: 12px; line-height: 1.3; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
-.ak-heading__title { margin: 0; color: var(--text-strong); font-family: var(--font-display); font-weight: 800; }
+.ak-heading__title { margin: 0; color: var(--text-strong); font-family: var(--font-display); font-weight: 800; text-transform: uppercase; }
+/* Headings are Snaga ALL CAPS; the xl size is Archana's name, which stays in natural mixed case. */
+.ak-heading--xl .ak-heading__title { text-transform: none; }
 .ak-heading--xl .ak-heading__title { font-size: 120px; line-height: 0.92; letter-spacing: -0.01em; }
-.ak-heading--lg .ak-heading__title { font-size: 88px; line-height: 0.94; letter-spacing: -0.01em; }
-.ak-heading--md .ak-heading__title { font-size: 64px; line-height: 0.96; }
-.ak-heading--sm .ak-heading__title { font-size: 44px; line-height: 1; }
+.ak-heading--lg .ak-heading__title { font-size: 88px; line-height: 0.95; }
+.ak-heading--md .ak-heading__title { font-size: 64px; line-height: 0.98; }
+.ak-heading--sm .ak-heading__title { font-size: 44px; line-height: 1; letter-spacing: 0.01em; }
 .ak-heading__sub { margin: 0; max-width: var(--measure-subhead); color: var(--text-secondary); font-family: var(--font-sub); font-size: 28px; line-height: 1.15; font-weight: 600; }
 @media (max-width: 767px) {
-  .ak-heading--xl .ak-heading__title, .ak-heading--lg .ak-heading__title { font-size: 64px; line-height: 0.96; }
-  .ak-heading--md .ak-heading__title { font-size: 44px; line-height: 1; }
-  .ak-heading--sm .ak-heading__title { font-size: 32px; line-height: 1.05; }
+  .ak-heading--xl .ak-heading__title { font-size: 64px; line-height: 0.96; }
+  .ak-heading--lg .ak-heading__title { font-size: 64px; line-height: 0.98; }
+  .ak-heading--md .ak-heading__title { font-size: 44px; line-height: 1; letter-spacing: 0.01em; }
+  .ak-heading--sm .ak-heading__title { font-size: 32px; line-height: 1.05; letter-spacing: 0.01em; }
   .ak-heading__sub { font-size: 24px; line-height: 1.2; }
 }
 

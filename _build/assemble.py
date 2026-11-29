@@ -94,8 +94,8 @@ def soon(s):
         s = re.sub(rf'<a href="{re.escape(src)}" aria-current="[^"]*" style="([^"]*)">(.*?)</a>',
                    lambda m: f'<span aria-disabled="true" style="{m.group(1)}; cursor: default">{m.group(2)}<span class="soon-tag">Soon</span></span>', s)
     # LAYA's "next case study" pointed at SCAD Accommodate: send it to Jinx
-    s = s.replace('<a class="next" href="Accommodate.dc.html"><span style="display: flex; flex-direction: column; gap: var(--space-3)"><span class="cap">Next case study</span><span style="font-family: var(--font-display); font-weight: 800; font-size: clamp(44px,4.6vw,64px); line-height: .96">SCAD Accommodate</span>',
-                  '<a class="next" href="/jinx"><span style="display: flex; flex-direction: column; gap: var(--space-3)"><span class="cap">Next project</span><span style="font-family: var(--font-display); font-weight: 800; font-size: clamp(44px,4.6vw,64px); line-height: .96">Jinx</span>')
+    s = s.replace('<a class="next" href="Accommodate.dc.html"><span style="display: flex; flex-direction: column; gap: var(--space-3)"><span class="cap">Next case study</span><span style="font-family: var(--font-display); font-weight: 800; font-size: clamp(44px,4.6vw,64px); line-height: .98; letter-spacing: 0.01em; text-transform: uppercase">SCAD Accommodate</span>',
+                  '<a class="next" href="/jinx"><span style="display: flex; flex-direction: column; gap: var(--space-3)"><span class="cap">Next project</span><span style="font-family: var(--font-display); font-weight: 800; font-size: clamp(44px,4.6vw,64px); line-height: .98; letter-spacing: 0.01em; text-transform: uppercase">Jinx</span>')
     return s
 
 for src, (out, url) in PAGES.items():

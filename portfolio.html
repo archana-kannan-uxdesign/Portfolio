@@ -26,8 +26,9 @@
 <link rel="stylesheet" href="/css/site.css">
 <style>
 body{margin:0}
-.ak-heading h1.ak-heading__title{overflow-wrap:anywhere}
-.ak-heading .ak-heading__sub{font-family:var(--font-body);font-size:20px;font-weight:300;font-style:normal;line-height:1.5;letter-spacing:0;text-transform:none;color:var(--text-strong)}
+/* ALL CAPS Snaga headings: on small phones scale with the screen so long words fit; hyphenate or wrap as a last resort */
+.ak-heading .ak-heading__title{overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:479px){.ak-heading--lg .ak-heading__title{font-size:min(64px,13vw)}.ak-heading--md .ak-heading__title{font-size:max(32px,min(44px,10vw))}}
 .pad{padding-left:clamp(24px,4vw,64px);padding-right:clamp(24px,4vw,64px)}
 .side{flex:1 1 100%;min-width:0;box-sizing:border-box;border-bottom:var(--border-width) solid var(--border-subtle)}
 .main{flex:1 1 0;min-width:0}
@@ -97,10 +98,10 @@ body{margin:0}
 <header style="box-sizing: border-box; width: 100%; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); background: var(--bg); color: var(--text-primary); font-family: var(--font-body)">
 <a href="/" aria-label="Archana Kannan, home" style="display: flex; flex-direction: column; gap: var(--space-1); margin: -12px 0 0 -12px; text-decoration: none; color: var(--text-strong); align-self: flex-start">
 <img src="/assets/2f3749e4e9e6d088b02340126ade3fc6.png" alt="" width="48" height="41" style="display: block; width: 48px; height: auto; margin: 12px">
-<span style="font-family: var(--font-display); font-weight: 800; font-size: 32px; line-height: .95; padding-left: 12px">Archana<br>Kannan</span>
+<span class="ak-name" style="padding-left: 12px">Archana<br>Kannan</span>
 </a>
 <div style="display: flex; flex-direction: column; gap: var(--space-2)">
-<p style="margin: 0; font-family: var(--font-sub); font-weight: 600; font-size: 24px; line-height: 1.1; color: var(--text-primary)">UI/UX Designer</p>
+<p style="margin: 0; font-family: var(--font-sub); font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--text-secondary)">UI/UX Designer</p>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted)">Where logic and instinct have to agree.</p>
 </div>
 <nav aria-label="Main" style="margin-left: calc(var(--space-4) * -1)">

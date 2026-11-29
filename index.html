@@ -26,6 +26,9 @@
 <link rel="stylesheet" href="/css/site.css">
 <style>
 body{margin:0}
+/* ALL CAPS Snaga headings: on small phones scale with the screen so long words fit; hyphenate or wrap as a last resort */
+.ak-heading .ak-heading__title{overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:479px){.ak-heading--lg .ak-heading__title{font-size:min(64px,13vw)}.ak-heading--md .ak-heading__title{font-size:max(32px,min(44px,10vw))}}
 .ph{background:var(--bg-sunken);border:1px dashed var(--border-strong);border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;box-sizing:border-box;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);transition:box-shadow var(--duration-base) var(--ease-standard)}
 .ph-k{color:var(--text-primary)}
 .ph.has-img{padding:0;border:0;overflow:clip;display:block}
@@ -74,10 +77,10 @@ body{margin:0}
 <header style="box-sizing: border-box; width: 100%; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); background: var(--bg); color: var(--text-primary); font-family: var(--font-body)">
 <a href="/" aria-label="Archana Kannan, home" style="display: flex; flex-direction: column; gap: var(--space-1); margin: -12px 0 0 -12px; text-decoration: none; color: var(--text-strong); align-self: flex-start">
 <img src="/assets/2f3749e4e9e6d088b02340126ade3fc6.png" alt="" width="48" height="41" style="display: block; width: 48px; height: auto; margin: 12px">
-<span style="font-family: var(--font-display); font-weight: 800; font-size: 32px; line-height: .95; padding-left: 12px">Archana<br>Kannan</span>
+<span class="ak-name" style="padding-left: 12px">Archana<br>Kannan</span>
 </a>
 <div style="display: flex; flex-direction: column; gap: var(--space-2)">
-<p style="margin: 0; font-family: var(--font-sub); font-weight: 600; font-size: 24px; line-height: 1.1; color: var(--text-primary)">UI/UX Designer</p>
+<p style="margin: 0; font-family: var(--font-sub); font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--text-secondary)">UI/UX Designer</p>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted)">Where logic and instinct have to agree.</p>
 </div>
 <nav aria-label="Main" style="margin-left: calc(var(--space-4) * -1)">
@@ -127,7 +130,7 @@ body{margin:0}
 <span class="ak-tag ak-tag--neutral">FIFA</span>
 <span class="ak-tag ak-tag--neutral">Wayfinding</span>
 </div>
-<h3 style="margin: 0; font-family: var(--font-sub); font-weight: 600; font-size: 32px; line-height: 1.15; color: var(--text-strong)">WayATL: Wayfinding for the FIFA World Cup</h3>
+<h3 style="margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 32px; line-height: 1.05; letter-spacing: 0.01em; text-transform: uppercase; color: var(--text-strong)">WayATL: Wayfinding for the FIFA World Cup</h3>
 <p class="feat-role">Lead UX Designer</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-secondary); max-width: 44ch">Wayfinding for one of the biggest events Atlanta has ever hosted: real-time navigation and nearby essentials built for multilingual crowds at full scale.</p>
 <span class="ak-btn ak-btn--secondary">View case study <svg class="ak-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
@@ -146,7 +149,7 @@ body{margin:0}
 <span class="ak-tag ak-tag--neutral">AI Platform</span>
 <span class="ak-tag ak-tag--neutral">Private Equity</span>
 </div>
-<h3 style="margin: 0; font-family: var(--font-sub); font-weight: 600; font-size: 32px; line-height: 1.15; color: var(--text-strong)">LAYA: Private Equity Intelligence Platform</h3>
+<h3 style="margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 32px; line-height: 1.05; letter-spacing: 0.01em; text-transform: uppercase; color: var(--text-strong)">LAYA: Private Equity Intelligence Platform</h3>
 <p class="feat-role">Senior Capstone</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-secondary); max-width: 44ch">An AI-powered platform guiding newly PE-backed CEOs through their make-or-break first 100 days, closing the onboarding gap most acquisitions leave wide open.</p>
 <span class="ak-btn ak-btn--secondary">View case study <svg class="ak-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>

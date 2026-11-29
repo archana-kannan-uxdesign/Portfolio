@@ -26,7 +26,9 @@
 <link rel="stylesheet" href="/css/site.css">
 <style>
 body{margin:0}
-.ak-heading h1.ak-heading__title{overflow-wrap:anywhere}
+/* ALL CAPS Snaga headings: on small phones scale with the screen so long words fit; hyphenate or wrap as a last resort */
+.ak-heading .ak-heading__title{overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:479px){.ak-heading--lg .ak-heading__title{font-size:min(64px,13vw)}.ak-heading--md .ak-heading__title{font-size:max(32px,min(44px,10vw))}}
 .ph{background:var(--bg-sunken);border:1px dashed var(--border-strong);border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;box-sizing:border-box;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
 .ph-k{color:var(--text-primary)}
 .pad{padding-left:clamp(24px,4vw,64px);padding-right:clamp(24px,4vw,64px)}
@@ -43,7 +45,7 @@ body{margin:0}
 .exp-org{margin:0 0 var(--space-2);font-size:16px;line-height:1.4;color:var(--accent-soft)}
 .exp-desc{margin:0;font-size:16px;line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
 @media (max-width:767px){.exp-row{grid-template-columns:minmax(0,1fr)}.exp-role{font-size:24px}}
-.phil-big{flex:1 1 220px;margin:0;font-family:var(--font-sub);font-weight:600;font-size:40px;line-height:1.12;color:var(--text-strong);max-width:18ch}
+.phil-big{flex:1 1 220px;margin:0;font-family:var(--font-display);letter-spacing:0.01em;font-weight:800;text-transform:uppercase;font-size:32px;line-height:1.05;color:var(--text-strong);max-width:18ch}
 .phil{--phil-fs:clamp(24px,2.6vw,40px);--phil-w:calc(var(--phil-fs) * 20)}
 .phil-body p,.phil-statement,.phil-big{text-wrap:pretty}
 .phil-body{flex:0 1 var(--phil-w);min-width:0;display:flex;flex-direction:column;gap:var(--space-4)}
@@ -83,7 +85,7 @@ section[aria-label="Introduction"] + .sec{border-top:0;margin-top:0;padding-top:
 .main{flex:1 1 0;min-width:0}
 @media (min-width:1024px){.side{flex:0 0 var(--sidebar-width);position:sticky;top:0;align-self:flex-start;border-bottom:0}.main{border-left:var(--border-width) solid var(--border-subtle)}}
 @media (min-width:1280px){.side{flex-basis:var(--sidebar-width-wide)}}
-@media (max-width:767px){.phil-big{font-size:28px}}
+@media (max-width:767px){.phil-big{font-size:32px}}
 @keyframes rise{0%{opacity:0;transform:translateY(96px);filter:blur(6px)}15%,90%{opacity:1;transform:none;filter:blur(0)}100%{opacity:0;transform:translateY(-40px);filter:blur(4px)}}
 @keyframes img-rise{0%{opacity:0;transform:translateY(120px) scale(.94)}18%,92%{opacity:1;transform:none}100%{opacity:.15;transform:translateY(-40px) scale(.98)}}
 /* Pen marks reveal left-to-right with a clip wipe. (A stroke-dash draw broke here: with non-scaling strokes the dash length is measured in screen pixels, so the mark showed as doubled, then vanished.) */
@@ -131,10 +133,10 @@ body{margin:0}
 <header style="box-sizing: border-box; width: 100%; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); background: var(--bg); color: var(--text-primary); font-family: var(--font-body)">
 <a href="/" aria-label="Archana Kannan, home" style="display: flex; flex-direction: column; gap: var(--space-1); margin: -12px 0 0 -12px; text-decoration: none; color: var(--text-strong); align-self: flex-start">
 <img src="/assets/2f3749e4e9e6d088b02340126ade3fc6.png" alt="" width="48" height="41" style="display: block; width: 48px; height: auto; margin: 12px">
-<span style="font-family: var(--font-display); font-weight: 800; font-size: 32px; line-height: .95; padding-left: 12px">Archana<br>Kannan</span>
+<span class="ak-name" style="padding-left: 12px">Archana<br>Kannan</span>
 </a>
 <div style="display: flex; flex-direction: column; gap: var(--space-2)">
-<p style="margin: 0; font-family: var(--font-sub); font-weight: 600; font-size: 24px; line-height: 1.1; color: var(--text-primary)">UI/UX Designer</p>
+<p style="margin: 0; font-family: var(--font-sub); font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--text-secondary)">UI/UX Designer</p>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted)">Where logic and instinct have to agree.</p>
 </div>
 <nav aria-label="Main" style="margin-left: calc(var(--space-4) * -1)">
