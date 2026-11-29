@@ -133,7 +133,9 @@ for src, (out, url) in PAGES.items():
 <meta property="og:image" content="{og}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0D0D0D">
-<link rel="icon" type="image/png" href="/assets/{FAVICON}.{blob_ext[FAVICON]}">
+<link rel="icon" href="/favicon.ico?v=ak2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=ak2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ak2">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="{TYPEKIT}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,6 +154,9 @@ for src, (out, url) in PAGES.items():
 """
     open(os.path.join(SITE, out), 'w').write(page)
 used.add(FAVICON)
+# browser-tab icons at the site root (the AK monogram on #0D0D0D); ?v= in the links busts old cached icons
+ICONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icons')
+for n in ['favicon.ico', 'favicon-32.png', 'apple-touch-icon.png']: shutil.copy(os.path.join(ICONS, n), os.path.join(SITE, n))
 for i in sorted(used):
     shutil.copy(os.path.join(BLOBS, f'{i}.{blob_ext[i]}'), os.path.join(SITE, 'assets'))
 
