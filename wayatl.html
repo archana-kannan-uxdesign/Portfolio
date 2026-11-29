@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://archanakannan.org/assets/c2cc7ef31978651b7a8eafd556bc45b3.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0D0D0D">
-<link rel="icon" type="image/png" href="/assets/2f3749e4e9e6d088b02340126ade3fc6.png">
+<link rel="icon" type="image/png" href="/assets/269c8ef6afe25927cb03f80fd39bbee9.png">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/zhl4enq.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -249,6 +249,9 @@ body{margin:0}
 @media (min-width:1280px){.side{flex-basis:var(--sidebar-width-wide)}}
 </style>
 <style>
+/* AK monogram: 64px wide in the desktop sidebar, 48px below bp-lg */
+.ak-logo{width:48px}
+@media (min-width:1024px){.ak-logo{width:64px}}
 body{margin:0}
 @keyframes ak-nav-drop{from{clip-path:inset(0 0 100% 0);transform:translateY(-6px)}to{clip-path:inset(0 0 0 0);transform:none}}
 @keyframes ak-nav-item{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -276,7 +279,7 @@ body{margin:0}
 
 <header style="box-sizing: border-box; width: 100%; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); background: var(--bg); color: var(--text-primary); font-family: var(--font-body)">
 <a href="/" aria-label="Archana Kannan, home" style="display: flex; flex-direction: column; gap: var(--space-1); margin: -12px 0 0 -12px; text-decoration: none; color: var(--text-strong); align-self: flex-start">
-<img src="/assets/2f3749e4e9e6d088b02340126ade3fc6.png" alt="" width="48" height="41" style="display: block; width: 48px; height: auto; margin: 12px">
+<img class="ak-logo" src="/assets/93fcf5cad15b1735a685950d2f1301b5.png" alt="" width="64" height="49" style="display: block; height: auto; margin: 12px">
 <span class="ak-name" style="padding-left: 12px">Archana<br>Kannan</span>
 </a>
 <div style="display: flex; flex-direction: column; gap: var(--space-2)">

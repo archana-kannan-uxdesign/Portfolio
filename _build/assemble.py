@@ -31,7 +31,7 @@ OG_IMG = {  # social preview image per page (asset id)
     'LAYA.dc.html': '352fc2d4969f460e832c488de6656d42',
     'Jinx.dc.html': 'b086ae3448a5b18f96a7bc1322249490',
 }
-FAVICON = '2f3749e4e9e6d088b02340126ade3fc6'
+FAVICON = '269c8ef6afe25927cb03f80fd39bbee9'
 # Adobe Fonts web project: Snaga Unicase Display, Forma DJR Banner, Helvetica Neue LT Pro
 TYPEKIT = 'https://use.typekit.net/zhl4enq.css'
 
