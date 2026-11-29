@@ -24,7 +24,7 @@ DESC = {
     'Jinx.dc.html': 'Jinx: a hand-drawn playing-card deck and packaging inspired by Arcane. Graphic design project by Archana Kannan.',
 }
 OG_IMG = {  # social preview image per page (asset id)
-    'Main.dc.html': 'a1889a93f6cd6be676451e73ab9da8d9',
+    'Main.dc.html': '1f3504b15607120951b2e7ace3737406',
     'About.dc.html': 'a1889a93f6cd6be676451e73ab9da8d9',
     'Portfolio.dc.html': 'c2cc7ef31978651b7a8eafd556bc45b3',
     'WayATL.dc.html': 'c2cc7ef31978651b7a8eafd556bc45b3',
