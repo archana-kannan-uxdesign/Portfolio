@@ -53,6 +53,8 @@
   --murk-gray-secondary: #E8E8E7;
   --murk-white: #FFFFFF;
   --murk-black: #010506;
+  --scad-blue-primary: #2569ED;
+  --scad-teal-secondary: #19C8C7;
 
   /* type */
   --font-display: snaga-unicase-display, "Snaga Unicase Display", "Syne", "Arial Black", sans-serif;
@@ -167,4 +169,14 @@
   --focus-ring: var(--accent-soft);
   --selection: var(--accent-strong);
 }
-/* scad-accommodate, infographic: placeholders in the system — they render in the site palette. */
+[data-theme="scad-accommodate"] {
+  --accent: #4A82F0;
+  --accent-hover: #6B98F3;
+  --accent-pressed: #3F7AEF;
+  --accent-strong: var(--scad-blue-primary);
+  --accent-violet: var(--scad-teal-secondary);
+  --accent-soft: var(--scad-teal-secondary);
+  --focus-ring: var(--accent-soft);
+  --selection: var(--accent-strong);
+}
+/* infographic: a placeholder in the system — it renders in the site palette. */
