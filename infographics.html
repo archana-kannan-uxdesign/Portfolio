@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infographic Design for UI/UX — Case study — Archana Kannan</title>
+<meta name="description" content="Infographic Design: a series of hand-illustrated infographics summarizing chapters of 100 Things Every Designer Needs to Know About People, by Archana Kannan.">
+<link rel="canonical" href="https://archanakannan.org/infographics">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Archana Kannan">
+<meta property="og:title" content="Infographic Design for UI/UX — Case study — Archana Kannan">
+<meta property="og:description" content="Infographic Design: a series of hand-illustrated infographics summarizing chapters of 100 Things Every Designer Needs to Know About People, by Archana Kannan.">
+<meta property="og:url" content="https://archanakannan.org/infographics">
+<meta property="og:image" content="https://archanakannan.org/assets/d5e6adeb949c9396463fbe1fad9bc5d8.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="/favicon.ico?v=ak2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=ak2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ak2">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/zhl4enq.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,600;1,600&amp;family=Syne:wght@800&amp;display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+body{margin:0}
+/* ALL CAPS Snaga headings: on small phones scale with the screen so long words fit; hyphenate or wrap as a last resort */
+.ak-heading .ak-heading__title{overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:479px){.ak-heading--lg .ak-heading__title{font-size:min(64px,13vw)}.ak-heading--md .ak-heading__title{font-size:max(32px,min(44px,10vw))}}
+.ph{background:var(--bg-sunken);border:1px dashed var(--border-strong);border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;box-sizing:border-box;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.ph-k{color:var(--text-primary)}
+.pad{padding-left:clamp(24px,4vw,64px);padding-right:clamp(24px,4vw,64px)}
+.sec{padding-top:var(--space-9);display:flex;flex-direction:column;gap:var(--space-6)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-6) var(--space-7)}
+.lede{margin:0;font-size:20px;font-weight:300;line-height:1.5;color:var(--text-secondary);max-width:46ch}
+.hmw{margin:0;font-family:var(--font-sub);font-weight:600;font-size:24px;line-height:1.25;color:var(--text-strong)}
+.stat{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-5);background:var(--surface);border:var(--border-width) solid var(--border-subtle);border-radius:var(--radius-md)}
+.stat-n{font-family:var(--font-display);letter-spacing:0.01em;font-weight:800;text-transform:uppercase;font-size:44px;line-height:1;color:var(--text-strong)}
+.stat-l{font-size:14px;line-height:1.5;color:var(--text-secondary)}
+.chart{margin:0;display:flex;flex-direction:column;gap:var(--space-5);padding:var(--space-6);background:var(--surface);border:var(--border-width) solid var(--border-subtle);border-radius:var(--radius-md)}
+.bar-row{display:flex;align-items:center;gap:var(--space-3)}
+.bar-track{flex:1;height:12px;background:var(--surface-raised);border-radius:var(--radius-pill);overflow:hidden}
+.bar-v{width:56px;text-align:right;font-size:12px;letter-spacing:.08em;color:var(--text-muted)}
+.key{display:inline-flex;align-items:center;gap:var(--space-2);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.sw{width:12px;height:12px;border-radius:2px}
+.cap{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--space-4);padding:var(--space-6) 0;border-top:var(--border-width) solid var(--border-subtle);border-bottom:var(--border-width) solid var(--border-subtle);text-decoration:none;color:var(--text-strong)}
+.next:hover{color:var(--accent)}
+.next:focus-visible{outline:var(--focus-width) solid var(--focus-ring);outline-offset:var(--focus-width)}
+.side{flex:1 1 100%;min-width:0;box-sizing:border-box;border-bottom:var(--border-width) solid var(--border-subtle)}
+.main{flex:1 1 0;min-width:0}
+@media (min-width:1024px){.side{flex:0 0 var(--sidebar-width);position:sticky;top:0;align-self:flex-start;border-bottom:0}.main{border-left:var(--border-width) solid var(--border-subtle)}}
+@media (min-width:1280px){.side{flex-basis:var(--sidebar-width-wide)}}
+.step{display:flex;flex-wrap:wrap;gap:var(--space-6) var(--space-8);align-items:flex-start}
+.step-txt{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:var(--space-4)}
+.step-img{flex:3 1 520px;min-width:0}
+.num{margin:0;font-family:var(--font-display);letter-spacing:0;font-weight:800;text-transform:uppercase;font-size:64px;line-height:1;color:var(--accent-violet)}
+/* illustration gallery: a shuffled mosaic of 33 drawings. Six feature tiles span two by two, the one portrait spans two rows.
+   Rows are sized from the container width so every tile keeps the drawings' 4:3 shape and the grid packs with no gaps. */
+.galw{container-type:inline-size}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:var(--space-3);grid-auto-rows:calc((100cqi - 3 * var(--space-3)) / 4 * .75)}
+.g-i{margin:0;min-width:0;overflow:hidden;border-radius:var(--radius-md);background:var(--bg-sunken)}
+.g-i img{display:block;width:100%;height:100%;object-fit:cover}
+.g-big{grid-column:span 2;grid-row:span 2}
+.g-tall{grid-row:span 2}
+@container (max-width:719px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:calc((100cqi - var(--space-3)) / 2 * .75)}}
+/* infographics read in order: 01 02 on the top row, 03 04 below */
+.ig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+@media (max-width:639px){.ig-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+/* AK monogram: 64px wide in the desktop sidebar, 48px below bp-lg */
+.ak-logo{width:48px}
+@media (min-width:1024px){.ak-logo{width:64px}}
+body{margin:0}
+@keyframes ak-nav-drop{from{clip-path:inset(0 0 100% 0);transform:translateY(-6px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes ak-nav-item{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+.sub-anim{animation:ak-nav-drop 420ms cubic-bezier(0,0,0.2,1) both}
+.sub-anim>li{animation:ak-nav-item 320ms cubic-bezier(0,0,0.2,1) both}
+.sub-anim>li:nth-child(1){animation-delay:80ms}
+.sub-anim>li:nth-child(2){animation-delay:120ms}
+.sub-anim>li:nth-child(3){animation-delay:160ms}
+.sub-anim>li:nth-child(4){animation-delay:200ms}
+.sub-anim>li:nth-child(5){animation-delay:240ms}
+.sub-anim>li:nth-child(6){animation-delay:280ms}
+}
+</style>
+<style>
+body{margin:0}
+</style>
+</head>
+<body style="margin:0">
+
+
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bg); color: var(--text-primary); font-family: var(--font-body); min-height: 100vh">
+<div class="side">
+
+
+<header style="box-sizing: border-box; width: 100%; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); background: var(--bg); color: var(--text-primary); font-family: var(--font-body)">
+<a href="/" aria-label="Archana Kannan, home" style="display: flex; flex-direction: column; gap: var(--space-1); margin: -12px 0 0 -12px; text-decoration: none; color: var(--text-strong); align-self: flex-start">
+<img class="ak-logo" src="/assets/93fcf5cad15b1735a685950d2f1301b5.png" alt="" width="64" height="49" style="display: block; height: auto; margin: 12px">
+<span class="ak-name" style="padding-left: 12px">Archana<br>Kannan</span>
+</a>
+<div style="display: flex; flex-direction: column; gap: var(--space-2)">
+<p style="margin: 0; font-family: var(--font-sub); font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--text-secondary)">UI/UX Designer</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted)">Where logic and instinct have to agree.</p>
+</div>
+<nav aria-label="Main" style="margin-left: calc(var(--space-4) * -1)">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1)">
+<li><a href="/" aria-current="false" style="display: inline-flex; align-items: center; min-height: var(--control-md); padding: 0 var(--space-4); box-sizing: border-box; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background-color var(--duration-fast), color var(--duration-fast); background: transparent; color: var(--text-muted); border: 1px solid transparent">Home</a></li>
+<li><a href="/portfolio" aria-current="false" style="display: inline-flex; align-items: center; min-height: var(--control-md); padding: 0 var(--space-4); box-sizing: border-box; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background-color var(--duration-fast), color var(--duration-fast); background: var(--surface-raised); color: var(--text-strong); border: 1px solid var(--border-strong)">Portfolio</a>
+
+<ul class="" aria-label="Case studies" style="list-style: none; margin: var(--space-2) 0 var(--space-2) var(--space-5); padding: 0; display: flex; flex-direction: column; border-left: var(--border-width) solid var(--border-subtle)">
+<li><a href="/wayatl" aria-current="false" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-muted)">WayATL</a></li>
+<li><a href="/laya" aria-current="false" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-muted)">LAYA</a></li>
+<li><a href="/accommodate" aria-current="false" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-muted)">SCAD Accommodate</a></li>
+<li><span aria-disabled="true" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-muted); cursor: default">MURK<span class="soon-tag">Soon</span></span></li>
+<li><a href="/infographics" aria-current="page" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-strong); border-left-color: var(--text-strong)">Infographic Design</a></li>
+<li><a href="/jinx" aria-current="false" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-muted)">Jinx</a></li>
+</ul>
+
+</li>
+<li><a href="/about" aria-current="false" style="display: inline-flex; align-items: center; min-height: var(--control-md); padding: 0 var(--space-4); box-sizing: border-box; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background-color var(--duration-fast), color var(--duration-fast); background: transparent; color: var(--text-muted); border: 1px solid transparent">About</a></li>
+<li><a href="/resume/Archana-Kannan-Resume.pdf" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-md); padding: 0 var(--space-4); box-sizing: border-box; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--text-muted); border: 1px solid transparent">Resume <svg class="ak-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">(opens PDF in a new tab)</span></a></li>
+</ul>
+</nav>
+<div style="display: flex; flex-direction: column; align-items: flex-start; padding-top: var(--space-6); border-top: var(--border-width) solid var(--border-subtle)">
+<a href="mailto:uxdesign@archanakannan.org" class="ak-btn ak-btn--secondary ak-btn--sm"><span>Get in touch</span><svg class="ak-icon ak-btn__icon-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</div>
+</header>
+
+</div>
+<main class="main" style="display: flex; flex-direction: column">
+
+<section class="pad" aria-label="Overview" style="padding-top: var(--space-6); display: flex; flex-direction: column; gap: var(--space-7)">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6)">
+<a class="ak-back" href="/portfolio"><svg class="ak-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>All work</a>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><span class="ak-tag ak-tag--neutral">UI/UX</span><span class="ak-tag ak-tag--neutral">Graphic design</span></div>
+<div class="ak-heading ak-heading--lg"><h1 class="ak-heading__title">Infographic Design</h1><p class="ak-heading__sub">Design psychology for UI/UX, made visual</p></div>
+</div>
+<div class="cols" style="align-items: start">
+<p class="lede">A series of infographics that turns chapters of <i>100 Things Every Designer Needs to Know About People</i> into quick visual takeaways. Each week in my Perceptual and Cognitive Human Factors class, I was assigned a chapter and designed an infographic summarizing its key lessons.</p>
+<dl class="ak-meta"><dt>Format</dt><dd>Infographic series · 4 pieces</dd><dt>Role</dt><dd>Research, Design, Illustration</dd><dt>Context</dt><dd>SCAD UXDG 370 ‘Perceptual and Cognitive Human Factors’ course project</dd><dt>Team</dt><dd>Solo</dd><dt>Duration</dt><dd>1 week per infographic · 2025</dd><dt>Toolkit</dt><dd>Adobe Illustrator, Procreate</dd></dl>
+</div>
+<div class="ig-grid">
+<a class="ak-card ak-card--landscape" href="https://www.behance.net/gallery/220697367/(1)-Infographic-Design" target="_blank" rel="noopener noreferrer" aria-label="Infographic 01, opens on Behance in a new tab"><div class="ak-card__frame"><img class="ak-card__media" src="/assets/d5e6adeb949c9396463fbe1fad9bc5d8.jpg" alt="Cover of infographic 01: a blue line drawing of a coffee cup on a pale blue ground" loading="lazy"><div class="ak-card__caption"><h3 class="ak-card__title">Infographic 01</h3><span class="ak-card__meta">View on Behance ↗</span></div></div></a>
+<a class="ak-card ak-card--landscape" href="https://www.behance.net/gallery/221856025/(2)-Infographic-Design" target="_blank" rel="noopener noreferrer" aria-label="Infographic 02, opens on Behance in a new tab"><div class="ak-card__frame"><img class="ak-card__media" src="/assets/cd10db58a8ecc583f42f5e52b50506c6.jpg" alt="Cover of infographic 02: a pink line portrait of a man deep in thought on a gray ground" loading="lazy"><div class="ak-card__caption"><h3 class="ak-card__title">Infographic 02</h3><span class="ak-card__meta">View on Behance ↗</span></div></div></a>
+<a class="ak-card ak-card--landscape" href="https://www.behance.net/gallery/221848351/(3)-Infographic-Design" target="_blank" rel="noopener noreferrer" aria-label="Infographic 03, opens on Behance in a new tab"><div class="ak-card__frame"><img class="ak-card__media" src="/assets/a6ab31caebd3f04db18f0d23c31d5b84.jpg" alt="Cover of infographic 03: a red face looking through a magnifying glass on a navy ground" loading="lazy"><div class="ak-card__caption"><h3 class="ak-card__title">Infographic 03</h3><span class="ak-card__meta">View on Behance ↗</span></div></div></a>
+<a class="ak-card ak-card--landscape" href="https://www.behance.net/gallery/221849209/(4)-Infographic-Design" target="_blank" rel="noopener noreferrer" aria-label="Infographic 04, opens on Behance in a new tab"><div class="ak-card__frame"><img class="ak-card__media" src="/assets/b3be44a089dc55fdf28230799739363a.jpg" alt="Cover of infographic 04: a figure juggling a tablet, a laptop and loose papers on an orange ground" loading="lazy"><div class="ak-card__caption"><h3 class="ak-card__title">Infographic 04</h3><span class="ak-card__meta">View on Behance ↗</span></div></div></a>
+</div>
+</section>
+
+<section class="pad sec" aria-label="The illustrations">
+<div class="ak-heading ak-heading--md"><h2 class="ak-heading__title">The illustrations</h2></div>
+<p class="lede">A showcase of the hand-drawn illustrations I created for this series.</p>
+<div class="galw"><div class="gal">
+<figure class="g-i g-big"><img src="/assets/8dfdf77f70763aa9d18377a51ce1ae78.jpg" alt="Six figures in different poses on orange" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/00c9c6e346547dbf8e2a7af3bd6727a4.jpg" alt="A pink line gear" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/ba9bd686b7b2d6c37d73ade482314e2b.jpg" alt="An orange neuron passing a signal along a chain" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/fd9a59fa98370c7b835c42b388fd1353.jpg" alt="A red cup of coffee on a saucer" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/5f168c8d2d9eab96aa3d875da70bc84d.jpg" alt="Scattered jigsaw pieces with one filled in pink" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/8ddc6ea24953e15513649394c652bb92.jpg" alt="A pink line light bulb" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/f9109e8cc388610b0d550bc77ea22ae0.jpg" alt="A speaker at a podium with a speech bubble" loading="lazy" decoding="async"></figure>
+<figure class="g-i g-big"><img src="/assets/750f59061045bf2a84473f9069003743.jpg" alt="An orange line drawing of a brain from above" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/2d439daa8d1bda7affba624f37a9e597.jpg" alt="A woman with red hair reading over coffee" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/f89b64904f5de48a7e187e684abd6ae3.jpg" alt="A three-piece band drawn in single line" loading="lazy" decoding="async"></figure>
+<figure class="g-i g-big"><img src="/assets/092128bfb98b1d31d8375644e705adae.jpg" alt="Two faces in profile, one with neurons firing" loading="lazy" decoding="async"></figure>
+<figure class="g-i g-tall"><img src="/assets/6f48bf98bb35517791b0c57e3c4277a7.jpg" alt="A table lamp in black line" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/8cf85adebdacf44d95113543e09fbe18.jpg" alt="A giant hand stopping a small figure at a doorway" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/bc22d84cb0a02d34b5f440aa9786fa5d.jpg" alt="A frayed rope about to snap" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/1c26fe4239f15a5c254ba34a523ca286.jpg" alt="A red line megaphone" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/bb8fd5515f0da8b6c3ed3bc76a9c9c22.jpg" alt="A woman thinking, hand to her mouth, on teal" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/557cc904d16d60ccb15d8af55cbbb086.jpg" alt="A bird calling out on a red ground" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/9b9d6ce6c5215b80e39f00263e8d6155.jpg" alt="A person juggling two laptops at a desk" loading="lazy" decoding="async"></figure>
+<figure class="g-i g-big"><img src="/assets/70af2af588509fe550e30c56ff9d5b54.jpg" alt="A happy blue dog leaping" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/750c4824fad1f6f4750a411549a9fcd8.jpg" alt="An eye drawn in bold black and blue line" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/eb976e8b65aa8da2e060a6f0eaf14d25.jpg" alt="An orange line portrait of a woman" loading="lazy" decoding="async"></figure>
+<figure class="g-i g-big"><img src="/assets/13359fc0d3bc9778c5284f225d7055ea.jpg" alt="A speaker at a podium addressing a crowd" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/039bab4a240838b13eb56ce4d714d932.jpg" alt="A woman hugging herself in orange line" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/ccb3f634ca50a68515d53be4e07145f7.jpg" alt="A hand holding a pink pill" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/64100a8eb5ae14e2e568487d34cf6c39.jpg" alt="A stack of three books" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/c760ca4932f6f6d94506b5f677842aad.jpg" alt="A crowd of figures on purple" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/c652f8489d097390baa12c6b17b75ca3.jpg" alt="A traffic light with red, yellow and green lights" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/caaaf2b7bac3ce9758c975c2d79932be.jpg" alt="A dripping faucet with a circular arrow" loading="lazy" decoding="async"></figure>
+<figure class="g-i g-big"><img src="/assets/7ca6d02152a082fb017860b9b60b09ac.jpg" alt="A face looking through a magnifying glass" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/2588b20c058f80691bab9386e107b756.jpg" alt="Two profiles, one with a long Pinocchio nose" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/0755eafc3f55515ff773b9cc9fe8dd1a.jpg" alt="A red line figure standing in thought" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/5eb935b393fe5ae238e81144f6b21940.jpg" alt="An orange line drawing of a brain from the side" loading="lazy" decoding="async"></figure>
+<figure class="g-i"><img src="/assets/4345819ae60d913c044d9614c98efbb9.jpg" alt="A pink thought cloud" loading="lazy" decoding="async"></figure>
+</div></div>
+</section>
+
+<section class="pad sec" aria-label="Next project">
+<a class="next" href="/jinx"><span style="display: flex; flex-direction: column; gap: var(--space-3)"><span class="cap">Next project</span><span style="font-family: var(--font-display); font-weight: 800; font-size: clamp(44px,4.6vw,64px); line-height: .98; letter-spacing: 0.01em; text-transform: uppercase">Jinx</span></span><svg class="ak-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</section>
+
+
+
+<footer id="connect" aria-label="Let’s connect" style="box-sizing: border-box; width: 100%; margin-top: var(--space-9); padding: var(--space-9) clamp(24px,5vw,80px) var(--space-7); display: flex; flex-direction: column; gap: var(--space-7); background: var(--bg-sunken); border-top: var(--border-width) solid var(--border-subtle); color: var(--text-primary); font-family: var(--font-body)">
+<div class="ak-heading ak-heading--lg"><h2 class="ak-heading__title">Let’s connect</h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-7) clamp(40px,5vw,80px); align-items: stretch">
+<div style="min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5)">
+<p style="margin: -6px 0 0; font-size: 20px; font-weight: 300; line-height: 1.5; color: var(--text-secondary); max-width: 40ch">Have an idea, a question or just want to talk design? I’d love to hear from you.</p>
+<a href="mailto:uxdesign@archanakannan.org" target="_blank" rel="noopener noreferrer" aria-label="Email uxdesign@archanakannan.org (opens a new message in your email)" style="align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-md); font-family: var(--font-sub); font-weight: 600; font-size: clamp(24px,2.4vw,32px); color: var(--text-strong); text-decoration: none; border-bottom: var(--border-width) solid var(--accent); padding-bottom: var(--space-1)">uxdesign@archanakannan.org <svg class="ak-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</div>
+<ul aria-label="Profiles" style="min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-bottom: var(--border-width) solid var(--border-subtle)">
+<li><a href="https://www.linkedin.com/in/archanakannanuxd/" target="_blank" rel="noopener noreferrer" style="display: flex; justify-content: space-between; align-items: center; min-height: var(--space-8); border-top: var(--border-width) solid var(--border-subtle); color: var(--text-primary); text-decoration: none; font-size: 12px; letter-spacing: .08em; text-transform: uppercase">LinkedIn <span style="color: var(--accent); display: inline-flex"><svg class="ak-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></li>
+<li><a href="https://www.behance.net/archana_kannan" target="_blank" rel="noopener noreferrer" style="display: flex; justify-content: space-between; align-items: center; min-height: var(--space-8); border-top: var(--border-width) solid var(--border-subtle); color: var(--text-primary); text-decoration: none; font-size: 12px; letter-spacing: .08em; text-transform: uppercase">Behance <span style="color: var(--accent); display: inline-flex"><svg class="ak-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></li>
+<li><a href="https://www.instagram.com/arxhie.ux/" target="_blank" rel="noopener noreferrer" style="display: flex; justify-content: space-between; align-items: center; min-height: var(--space-8); border-top: var(--border-width) solid var(--border-subtle); color: var(--text-primary); text-decoration: none; font-size: 12px; letter-spacing: .08em; text-transform: uppercase">Instagram <span style="color: var(--accent); display: inline-flex"><svg class="ak-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></li>
+</ul>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); justify-content: space-between; align-items: center; padding-top: var(--space-5); border-top: var(--border-width) solid var(--border-subtle)">
+<p style="margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted)">© 2026 Archana Kannan</p>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 0 var(--space-5)">
+<a href="/" style="display: inline-flex; align-items: center; min-height: var(--control-md); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); text-decoration: none">Home</a>
+<a href="/portfolio" style="display: inline-flex; align-items: center; min-height: var(--control-md); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); text-decoration: none">Portfolio</a>
+<a href="/about" style="display: inline-flex; align-items: center; min-height: var(--control-md); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); text-decoration: none">About</a>
+</nav>
+</div>
+</footer>
+
+</main>
+</div>
+
+</body>
+</html>
