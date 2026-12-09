@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MURK — Graphic design — Archana Kannan</title>
+<meta name="description" content="MURK: a 20-page editorial magazine on Don Toliver, Joji and The Weeknd, designed with an after-dark, atmospheric lens. Graphic design project by Archana Kannan.">
+<link rel="canonical" href="https://archanakannan.org/murk">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Archana Kannan">
+<meta property="og:title" content="MURK — Graphic design — Archana Kannan">
+<meta property="og:description" content="MURK: a 20-page editorial magazine on Don Toliver, Joji and The Weeknd, designed with an after-dark, atmospheric lens. Graphic design project by Archana Kannan.">
+<meta property="og:url" content="https://archanakannan.org/murk">
+<meta property="og:image" content="https://archanakannan.org/assets/55b619535d11e27983b97083b1011623.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="/favicon.ico?v=ak2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=ak2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ak2">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/zhl4enq.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,600;1,600&amp;family=Syne:wght@800&amp;display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+body{margin:0}
+/* ALL CAPS Snaga headings: on small phones scale with the screen so long words fit; hyphenate or wrap as a last resort */
+.ak-heading .ak-heading__title{overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:479px){.ak-heading--lg .ak-heading__title{font-size:min(64px,13vw)}.ak-heading--md .ak-heading__title{font-size:max(32px,min(44px,10vw))}}
+.ph{background:var(--bg-sunken);border:1px dashed var(--border-strong);border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;box-sizing:border-box;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.ph-k{color:var(--text-primary)}
+.bleed{border-radius:var(--radius-none);border-left:0;border-right:0}
+.pad{padding-left:clamp(24px,4vw,64px);padding-right:clamp(24px,4vw,64px)}
+.sec{padding-top:var(--space-9);display:flex;flex-direction:column;gap:var(--space-6)}
+.lede{margin:0;font-size:20px;font-weight:300;line-height:1.5;color:var(--text-secondary);max-width:46ch}
+.step{display:flex;flex-wrap:wrap;gap:var(--space-6) var(--space-8);align-items:flex-start}
+.step-txt{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:var(--space-4)}
+.step-img{flex:3 1 520px;min-width:0}
+.num{margin:0;font-family:var(--font-display);letter-spacing:0;font-weight:800;text-transform:uppercase;font-size:64px;line-height:1;color:var(--accent-violet)}
+.cap{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--space-4);padding:var(--space-6) 0;border-top:var(--border-width) solid var(--border-subtle);border-bottom:var(--border-width) solid var(--border-subtle);text-decoration:none;color:var(--text-strong)}
+.next:hover{color:var(--accent)}
+.next:focus-visible{outline:var(--focus-width) solid var(--focus-ring);outline-offset:var(--focus-width)}
+.side{flex:1 1 100%;min-width:0;box-sizing:border-box;border-bottom:var(--border-width) solid var(--border-subtle)}
+.main{flex:1 1 0;min-width:0}
+@media (min-width:1024px){.side{flex:0 0 var(--sidebar-width);position:sticky;top:0;align-self:flex-start;border-bottom:0}.main{border-left:var(--border-width) solid var(--border-subtle)}}
+@media (min-width:1280px){.side{flex-basis:var(--sidebar-width-wide)}}
+/* cover iterations: the two covers side by side */
+.cov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+</style>
+<style>
+/* AK monogram: 64px wide in the desktop sidebar, 48px below bp-lg */
+.ak-logo{width:48px}
+@media (min-width:1024px){.ak-logo{width:64px}}
+body{margin:0}
+@keyframes ak-nav-drop{from{clip-path:inset(0 0 100% 0);transform:translateY(-6px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes ak-nav-item{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+.sub-anim{animation:ak-nav-drop 420ms cubic-bezier(0,0,0.2,1) both}
+.sub-anim>li{animation:ak-nav-item 320ms cubic-bezier(0,0,0.2,1) both}
+.sub-anim>li:nth-child(1){animation-delay:80ms}
+.sub-anim>li:nth-child(2){animation-delay:120ms}
+.sub-anim>li:nth-child(3){animation-delay:160ms}
+.sub-anim>li:nth-child(4){animation-delay:200ms}
+.sub-anim>li:nth-child(5){animation-delay:240ms}
+.sub-anim>li:nth-child(6){animation-delay:280ms}
+}
+</style>
+<style>
+body{margin:0}
+</style>
+</head>
+<body style="margin:0">
+
+
+<div data-theme="murk" style="display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bg); color: var(--text-primary); font-family: var(--font-body); min-height: 100vh">
+<div class="side">
+
+
+<header style="box-sizing: border-box; width: 100%; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); background: var(--bg); color: var(--text-primary); font-family: var(--font-body)">
+<a href="/" aria-label="Archana Kannan, home" style="display: flex; flex-direction: column; gap: var(--space-1); margin: -12px 0 0 -12px; text-decoration: none; color: var(--text-strong); align-self: flex-start">
+<img class="ak-logo" src="/assets/93fcf5cad15b1735a685950d2f1301b5.png" alt="" width="64" height="49" style="display: block; height: auto; margin: 12px">
+<span class="ak-name" style="padding-left: 12px">Archana<br>Kannan</span>
+</a>
+<div style="display: flex; flex-direction: column; gap: var(--space-2)">
+<p style="margin: 0; font-family: var(--font-sub); font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--text-secondary)">UI/UX Designer</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted)">Where logic and instinct have to agree.</p>
+</div>
+<nav aria-label="Main" style="margin-left: calc(var(--space-4) * -1)">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1)">
+<li><a href="/" aria-current="false" style="display: inline-flex; align-items: center; min-height: var(--control-md); padding: 0 var(--space-4); box-sizing: border-box; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background-color var(--duration-fast), color var(--duration-fast); background: transparent; color: var(--text-muted); border: 1px solid transparent">Home</a></li>
+<li><a href="/portfolio" aria-current="false" style="display: inline-flex; align-items: center; min-height: var(--control-md); padding: 0 var(--space-4); box-sizing: border-box; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background-color var(--duration-fast), color var(--duration-fast); background: var(--surface-raised); color: var(--text-strong); border: 1px solid var(--border-strong)">Portfolio</a>
+
+<ul class="" aria-label="Case studies" style="list-style: none; margin: var(--space-2) 0 var(--space-2) var(--space-5); padding: 0; display: flex; flex-direction: column; border-left: var(--border-width) solid var(--border-subtle)">
+<li><a href="/wayatl" aria-current="false" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-muted)">WayATL</a></li>
+<li><a href="/laya" aria-current="false" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-muted)">LAYA</a></li>
+<li><a href="/accommodate" aria-current="false" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-muted)">SCAD Accommodate</a></li>
+<li><a href="/murk" aria-current="page" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-strong); border-left-color: var(--text-strong)">MURK</a></li>
+<li><a href="/infographics" aria-current="false" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-muted)">Infographic Design</a></li>
+<li><a href="/jinx" aria-current="false" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-muted)">Jinx</a></li>
+</ul>
+
+</li>
+<li><a href="/about" aria-current="false" style="display: inline-flex; align-items: center; min-height: var(--control-md); padding: 0 var(--space-4); box-sizing: border-box; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background-color var(--duration-fast), color var(--duration-fast); background: transparent; color: var(--text-muted); border: 1px solid transparent">About</a></li>
+<li><a href="/resume/Archana-Kannan-Resume.pdf" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-md); padding: 0 var(--space-4); box-sizing: border-box; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--text-muted); border: 1px solid transparent">Resume <svg class="ak-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">(opens PDF in a new tab)</span></a></li>
+</ul>
+</nav>
+<div style="display: flex; flex-direction: column; align-items: flex-start; padding-top: var(--space-6); border-top: var(--border-width) solid var(--border-subtle)">
+<a href="mailto:uxdesign@archanakannan.org" class="ak-btn ak-btn--secondary ak-btn--sm"><span>Get in touch</span><svg class="ak-icon ak-btn__icon-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</div>
+</header>
+
+</div>
+<main class="main" style="display: flex; flex-direction: column">
+
+<section class="pad" aria-label="Overview" style="padding-top: var(--space-6); display: flex; flex-direction: column; gap: var(--space-7)">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6)">
+<a class="ak-back" href="/portfolio"><svg class="ak-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>All work</a>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><span class="ak-tag ak-tag--neutral">Graphic design</span><span class="ak-tag ak-tag--neutral">Editorial</span></div>
+<div class="ak-heading ak-heading--lg"><h1 class="ak-heading__title">MURK</h1><p class="ak-heading__sub">An alternative R&amp;B magazine, after dark</p></div>
+</div>
+<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-6) var(--space-7); align-items: start">
+<p class="lede">A 20-page magazine spotlighting Don Toliver, Joji and The Weeknd through an after-dark, atmospheric lens: murky color, layered type and spreads that move like the music.</p>
+<dl class="ak-meta"><dt>Format</dt><dd>20-page magazine</dd><dt>Role</dt><dd>Graphic Designer</dd><dt>Context</dt><dd>SCAD GRDS 353 ‘Typography II’ course project</dd><dt>Duration</dt><dd>1.5 weeks · 2026</dd><dt>Toolkit</dt><dd>Adobe Illustrator, InDesign</dd></dl>
+</div>
+<figure style="margin: 0; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--radius-md); overflow: hidden; background: #2a2a2a"><img src="/assets/50a3ae11b6fe02f229f7cf1db91c9e96.webp" alt="MURK magazine cover on a concrete surface: Don Toliver in white with barbed-wire graphics, the lime murk logotype and the line Alternative R&amp;B’s after-hours moment" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover"></figure>
+</section>
+
+<section class="pad sec" aria-label="Cover iterations">
+<div class="ak-heading ak-heading--md"><h2 class="ak-heading__title">Cover iterations</h2></div>
+<p class="lede">The cover evolved to match the mood of the magazine. I was after something dark, atmospheric and alternative, and a bright cover pulled against that. After more experimentation, I landed on the second cover.</p>
+<div class="cov">
+<figure style="margin: 0"><img src="/assets/662230094511186b82a9dcd72f215aef.jpg" alt="MURK cover, first iteration: white background with speckled texture, a black MURK logo, a red Don Toliver tag and red headlines" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 17 / 22; border-radius: var(--radius-md)"></figure>
+<figure style="margin: 0"><img src="/assets/9c5dcf947e924f4c845b6cfa4843472c.jpg" alt="MURK cover, second iteration: black background with barbed-wire graphics, a lime MURK logo, a lime Don Toliver tag and lime headlines" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 17 / 22; border-radius: var(--radius-md)"></figure>
+</div>
+</section>
+
+<section class="pad sec" aria-label="The issue">
+<div class="ak-heading ak-heading--md"><h2 class="ak-heading__title">The issue</h2></div>
+<p class="lede">The theme and layout shift with each artist, marking the move from one story to the next and giving each a look that fits their sound.</p>
+<figure style="margin: 0"><video src="/assets/9a5d1c3c70db54778b0fd5a5b550dea2.mp4" poster="/assets/8be2ce5c2dd26faadbbd0c60577f2091.jpg" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Flipping through the MURK issue: the table of contents and spreads on Don Toliver, Joji and The Weeknd" style="display: block; width: 100%; height: auto; aspect-ratio: 1920 / 1214; border-radius: var(--radius-md); background: var(--bg-sunken)"></video></figure>
+</section>
+
+<section class="pad sec" aria-label="Mockups">
+<div class="ak-heading ak-heading--md"><h2 class="ak-heading__title">In the hand</h2></div>
+<figure style="margin: 0"><img src="/assets/55b619535d11e27983b97083b1011623.jpg" alt="A copy of MURK with the black barbed-wire cover, nestled in an open cardboard shipping box on a wooden floor" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 5000 / 3338; border-radius: var(--radius-md)"></figure>
+</section>
+
+<section class="pad sec" aria-label="Next project">
+<a class="next" href="/jinx"><span style="display: flex; flex-direction: column; gap: var(--space-3)"><span class="cap">Next project</span><span style="font-family: var(--font-display); font-weight: 800; font-size: clamp(44px,4.6vw,64px); line-height: .98; letter-spacing: 0.01em; text-transform: uppercase">Jinx</span></span><svg class="ak-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</section>
+
+
+
+<footer id="connect" aria-label="Let’s connect" style="box-sizing: border-box; width: 100%; margin-top: var(--space-9); padding: var(--space-9) clamp(24px,5vw,80px) var(--space-7); display: flex; flex-direction: column; gap: var(--space-7); background: var(--bg-sunken); border-top: var(--border-width) solid var(--border-subtle); color: var(--text-primary); font-family: var(--font-body)">
+<div class="ak-heading ak-heading--lg"><h2 class="ak-heading__title">Let’s connect</h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-7) clamp(40px,5vw,80px); align-items: stretch">
+<div style="min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5)">
+<p style="margin: -6px 0 0; font-size: 20px; font-weight: 300; line-height: 1.5; color: var(--text-secondary); max-width: 40ch">Have an idea, a question or just want to talk design? I’d love to hear from you.</p>
+<a href="mailto:uxdesign@archanakannan.org" target="_blank" rel="noopener noreferrer" aria-label="Email uxdesign@archanakannan.org (opens a new message in your email)" style="align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-md); font-family: var(--font-sub); font-weight: 600; font-size: clamp(24px,2.4vw,32px); color: var(--text-strong); text-decoration: none; border-bottom: var(--border-width) solid var(--accent); padding-bottom: var(--space-1)">uxdesign@archanakannan.org <svg class="ak-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</div>
+<ul aria-label="Profiles" style="min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-bottom: var(--border-width) solid var(--border-subtle)">
+<li><a href="https://www.linkedin.com/in/archanakannanuxd/" target="_blank" rel="noopener noreferrer" style="display: flex; justify-content: space-between; align-items: center; min-height: var(--space-8); border-top: var(--border-width) solid var(--border-subtle); color: var(--text-primary); text-decoration: none; font-size: 12px; letter-spacing: .08em; text-transform: uppercase">LinkedIn <span style="color: var(--accent); display: inline-flex"><svg class="ak-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></li>
+<li><a href="https://www.behance.net/archana_kannan" target="_blank" rel="noopener noreferrer" style="display: flex; justify-content: space-between; align-items: center; min-height: var(--space-8); border-top: var(--border-width) solid var(--border-subtle); color: var(--text-primary); text-decoration: none; font-size: 12px; letter-spacing: .08em; text-transform: uppercase">Behance <span style="color: var(--accent); display: inline-flex"><svg class="ak-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></li>
+<li><a href="https://www.instagram.com/arxhie.ux/" target="_blank" rel="noopener noreferrer" style="display: flex; justify-content: space-between; align-items: center; min-height: var(--space-8); border-top: var(--border-width) solid var(--border-subtle); color: var(--text-primary); text-decoration: none; font-size: 12px; letter-spacing: .08em; text-transform: uppercase">Instagram <span style="color: var(--accent); display: inline-flex"><svg class="ak-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></li>
+</ul>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); justify-content: space-between; align-items: center; padding-top: var(--space-5); border-top: var(--border-width) solid var(--border-subtle)">
+<p style="margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted)">© 2026 Archana Kannan</p>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 0 var(--space-5)">
+<a href="/" style="display: inline-flex; align-items: center; min-height: var(--control-md); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); text-decoration: none">Home</a>
+<a href="/portfolio" style="display: inline-flex; align-items: center; min-height: var(--control-md); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); text-decoration: none">Portfolio</a>
+<a href="/about" style="display: inline-flex; align-items: center; min-height: var(--control-md); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); text-decoration: none">About</a>
+</nav>
+</div>
+</footer>
+
+</main>
+</div>
+
+</body>
+</html>

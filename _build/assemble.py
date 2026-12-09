@@ -14,9 +14,10 @@ PAGES = {
     'LAYA.dc.html': ('laya.html', '/laya'),
     'Accommodate.dc.html': ('accommodate.html', '/accommodate'),
     'Infographics.dc.html': ('infographics.html', '/infographics'),
+    'MURK.dc.html': ('murk.html', '/murk'),
     'Jinx.dc.html': ('jinx.html', '/jinx'),
 }
-SOON = {'MURK.dc.html': 'MURK'}
+SOON = {}
 DESC = {
     'Main.dc.html': 'Archana Kannan is a UI/UX designer in Atlanta. Case studies in product design, research and graphic design.',
     'About.dc.html': 'About Archana Kannan, UI/UX designer: background, experience and how she works.',
@@ -25,6 +26,7 @@ DESC = {
     'LAYA.dc.html': 'LAYA: an AI leadership platform for newly PE-backed executives in their first 100 days. UI/UX case study by Archana Kannan.',
     'Accommodate.dc.html': 'SCAD Accommodate: a redesign of SCAD\u2019s accessibility portal with a clearer information architecture, tested with students. UI/UX case study by Archana Kannan.',
     'Infographics.dc.html': 'Infographic Design: a series of hand-illustrated infographics summarizing chapters of 100 Things Every Designer Needs to Know About People, by Archana Kannan.',
+    'MURK.dc.html': 'MURK: a 20-page editorial magazine on Don Toliver, Joji and The Weeknd, designed with an after-dark, atmospheric lens. Graphic design project by Archana Kannan.',
     'Jinx.dc.html': 'Jinx: a hand-drawn playing-card deck and packaging inspired by Arcane. Graphic design project by Archana Kannan.',
 }
 OG_IMG = {  # social preview image per page (asset id)
@@ -35,6 +37,7 @@ OG_IMG = {  # social preview image per page (asset id)
     'LAYA.dc.html': '352fc2d4969f460e832c488de6656d42',
     'Accommodate.dc.html': 'b95b3c803506ed64ec6067c1ad599d17',
     'Infographics.dc.html': 'd5e6adeb949c9396463fbe1fad9bc5d8',
+    'MURK.dc.html': '55b619535d11e27983b97083b1011623',
     'Jinx.dc.html': 'b086ae3448a5b18f96a7bc1322249490',
 }
 FAVICON = '269c8ef6afe25927cb03f80fd39bbee9'
@@ -99,9 +102,6 @@ def soon(s):
         # sidebar case-study links
         s = re.sub(rf'<a href="{re.escape(src)}" aria-current="[^"]*" style="([^"]*)">(.*?)</a>',
                    lambda m: f'<span aria-disabled="true" style="{m.group(1)}; cursor: default">{m.group(2)}<span class="soon-tag">Soon</span></span>', s)
-    # Infographic Design's "next project" points at MURK (not live yet): send it to Jinx
-    s = s.replace('<a class="next" href="MURK.dc.html"><span style="display: flex; flex-direction: column; gap: var(--space-3)"><span class="cap">Next project</span><span style="font-family: var(--font-display); font-weight: 800; font-size: clamp(44px,4.6vw,64px); line-height: .98; letter-spacing: 0.01em; text-transform: uppercase">MURK</span>',
-                  '<a class="next" href="/jinx"><span style="display: flex; flex-direction: column; gap: var(--space-3)"><span class="cap">Next project</span><span style="font-family: var(--font-display); font-weight: 800; font-size: clamp(44px,4.6vw,64px); line-height: .98; letter-spacing: 0.01em; text-transform: uppercase">Jinx</span>')
     return s
 
 for src, (out, url) in PAGES.items():
