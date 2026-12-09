@@ -67,6 +67,8 @@ body{margin:0}
 .g-i img{display:block;width:100%;height:100%;object-fit:cover}
 .g-big{grid-column:span 2;grid-row:span 2}
 .g-tall{grid-row:span 2}
+/* gallery tiles use the site's shared image scroll motion (ak-img-rise in motion.css), each tile on its own timeline */
+@supports (animation-timeline: view()){@media (prefers-reduced-motion: no-preference){.g-i{animation:ak-img-rise linear both;animation-timeline:view();animation-range:cover 0% cover 100%}}}
 @container (max-width:719px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:calc((100cqi - var(--space-3)) / 2 * .75)}}
 /* infographics read in order: 01 02 on the top row, 03 04 below */
 .ig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
