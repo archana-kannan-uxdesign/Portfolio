@@ -14,9 +14,10 @@ const PAGES = {
   'Portfolio.dc.html': { out: 'portfolio.html', url: '/portfolio' },
   'WayATL.dc.html': { out: 'wayatl.html', url: '/wayatl' },
   'LAYA.dc.html': { out: 'laya.html', url: '/laya' },
+  'Accommodate.dc.html': { out: 'accommodate.html', url: '/accommodate' },
   'Jinx.dc.html': { out: 'jinx.html', url: '/jinx' },
 };
-const SOON = ['Accommodate.dc.html', 'MURK.dc.html', 'Infographics.dc.html'];
+const SOON = ['MURK.dc.html', 'Infographics.dc.html'];
 
 const docs = {};
 for (const f of fs.readdirSync(SRC)) if (f.endsWith('.dc.html')) docs[f] = fs.readFileSync(path.join(SRC, f), 'utf8');

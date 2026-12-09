@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCAD Accommodate — Case study — Archana Kannan</title>
+<meta name="description" content="SCAD Accommodate: a redesign of SCAD’s accessibility portal with a clearer information architecture, tested with students. UI/UX case study by Archana Kannan.">
+<link rel="canonical" href="https://archanakannan.org/accommodate">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Archana Kannan">
+<meta property="og:title" content="SCAD Accommodate — Case study — Archana Kannan">
+<meta property="og:description" content="SCAD Accommodate: a redesign of SCAD’s accessibility portal with a clearer information architecture, tested with students. UI/UX case study by Archana Kannan.">
+<meta property="og:url" content="https://archanakannan.org/accommodate">
+<meta property="og:image" content="https://archanakannan.org/assets/b95b3c803506ed64ec6067c1ad599d17.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="/favicon.ico?v=ak2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=ak2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ak2">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/zhl4enq.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,600;1,600&amp;family=Syne:wght@800&amp;display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+body{margin:0}
+/* ALL CAPS Snaga headings: on small phones scale with the screen so long words fit; hyphenate or wrap as a last resort */
+.ak-heading .ak-heading__title{overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:479px){.ak-heading--lg .ak-heading__title{font-size:min(64px,13vw)}.ak-heading--md .ak-heading__title{font-size:max(32px,min(44px,10vw))}}
+.ph{background:var(--bg-sunken);border:1px dashed var(--border-strong);border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;box-sizing:border-box;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.ph-k{color:var(--text-primary)}
+.pad{padding-left:clamp(24px,4vw,64px);padding-right:clamp(24px,4vw,64px)}
+.sec{padding-top:var(--space-9);display:flex;flex-direction:column;gap:var(--space-6)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-6) var(--space-7)}
+/* Insight titles use the DS subhead-sm style (Forma 600 · 24/1.2), as on WayATL and LAYA */
+.ins-h{margin:0 0 var(--space-2);font-family:var(--font-sub);font-weight:600;font-size:24px;line-height:1.2;color:var(--text-strong)}
+.ins-q{margin:var(--space-4) 0 0;display:flex;flex-direction:column;gap:var(--space-2)}
+.ins-q blockquote{margin:0}
+.ins-q blockquote p{margin:0;font-weight:300;font-style:italic;color:var(--text-strong);text-wrap:pretty}
+.ins-q figcaption{font-size:14px;line-height:1.4;color:var(--text-muted)}
+.ins-stat{color:var(--text-strong);font-weight:400}
+/* Testing: qualitative insight (same block as WayATL) */
+.ia-wrap{position:relative;display:flex;flex-direction:column;gap:var(--space-6);margin-top:var(--space-6);padding-top:var(--space-5)}
+.ia-wrap::before{content:"";position:absolute;top:0;left:0;width:min(100%,var(--measure));border-top:var(--border-width) solid var(--border-subtle)}
+.jm-cap{display:flex;flex-direction:column;gap:var(--space-2)}
+.jm-eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-soft)}
+.jm-title{margin:0;font-family:var(--font-sub);font-weight:600;font-size:28px;line-height:1.15;color:var(--text-strong)}
+.jm-sub{margin:0;font-size:16px;line-height:1.6;color:var(--text-secondary);max-width:62ch;text-wrap:pretty}
+.qi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--space-4)}
+/* three insights: one row of three on wide screens, stacked below that (never two plus an orphan) */
+.qi-grid--3{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1360px){.qi-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.qi-card{min-width:0;display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-6);background:var(--surface);border:var(--border-width) solid var(--border-subtle);border-radius:var(--radius-md)}
+.qi-top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);padding-bottom:var(--space-4);border-bottom:var(--border-width) solid var(--border-subtle)}
+.qi-num{font-family:var(--font-display);letter-spacing:0.01em;font-weight:800;text-transform:uppercase;font-size:32px;line-height:1.05;color:var(--text-strong)}
+.qi-freq{font-size:13px;color:var(--text-muted);text-align:right}
+.qi-freq b{font-weight:400;color:var(--text-strong)}
+.qi-h{margin:0;font-family:var(--font-sub);font-weight:600;font-size:24px;line-height:1.2;color:var(--text-strong);max-width:var(--measure-subhead)}
+.qi-p{margin:0;font-size:15px;line-height:1.6;color:var(--text-secondary)}
+.qi-q{margin:0;padding-left:var(--space-4);border-left:2px solid var(--border-strong);font-size:17px;line-height:1.5;font-style:italic;font-weight:300;color:var(--text-primary)}
+.qi-q cite{display:block;margin-top:var(--space-2);font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.qi-act{margin:auto 0 0;padding-top:var(--space-4);border-top:var(--border-width) dashed var(--border-subtle);font-size:14px;line-height:1.5;color:var(--text-primary)}
+.qi-act span{display:block;margin-bottom:var(--space-1);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-soft)}
+/* Solution: prototype walkthrough (same block as LAYA: screen left, text right) */
+.pw-list{display:flex;flex-direction:column;gap:var(--space-9)}
+.pw-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--space-8);align-items:center}
+.pw-text{display:flex;flex-direction:column;gap:var(--space-3)}
+.pw-num{font-family:var(--font-display);letter-spacing:0.01em;font-weight:800;text-transform:uppercase;font-size:32px;line-height:1.05;color:var(--text-muted)}
+.pw-h{margin:0;font-family:var(--font-sub);font-weight:600;font-size:28px;line-height:1.15;color:var(--text-strong);max-width:var(--measure-subhead)}
+.pw-p{margin:0;font-size:16px;line-height:1.6;color:var(--text-secondary);max-width:44ch;text-wrap:pretty}
+.pw-media{min-width:0}
+.pw-media img,.pw-media video{display:block;width:100%;height:auto;aspect-ratio:1920 / 1242;border-radius:var(--radius-md);background:var(--bg-sunken)}
+.pw-ph{width:100%;aspect-ratio:16 / 10}
+@media (max-width:720px){.pw-row{grid-template-columns:1fr;gap:var(--space-5)}.pw-list{gap:var(--space-8)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+.pw-row .pw-text,.pw-row .pw-media{animation:pw-in linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
+}}
+@keyframes pw-in{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+/* Reflection: big statement beside the body (same as LAYA and WayATL) */
+.refl-big{margin:0;font-family:var(--font-display);letter-spacing:0.01em;font-weight:800;text-transform:uppercase;font-size:32px;line-height:1.05;color:var(--text-strong);max-width:18ch;text-wrap:pretty}
+/* User journey: video, caption, then body text */
+.uj{margin:0;display:flex;flex-direction:column;gap:var(--space-3)}
+.uj-v{display:block;width:100%;height:auto;aspect-ratio:1920 / 1246;border-radius:var(--radius-md);background:var(--bg-sunken)}
+.uj-body{margin:0 0 var(--space-5);max-width:var(--measure);font-size:16px;line-height:1.6;color:var(--text-secondary)}
+/* User personas: three equal columns, square portraits */
+.pers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-7) var(--space-6)}
+.per{margin:0;display:flex;flex-direction:column;gap:var(--space-2)}
+.per img{display:block;width:100%;aspect-ratio:1 / 1;object-fit:cover;border-radius:var(--radius-md);margin-bottom:var(--space-3)}
+.per .ins-h{margin:0}
+.ak-case.per-head{max-width:none}
+.ak-case.per-head p{max-width:var(--measure)}
+/* Current site map: built as a tree, scrolls sideways on narrow screens */
+.sm{margin:0;display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
+.sm-scroll{overflow-x:auto;padding-bottom:var(--space-2)}
+.sm-in{min-width:920px;display:flex;flex-direction:column;align-items:center}
+.sm-n{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:52px;padding:var(--space-2) var(--space-1);border:var(--border-width) solid var(--border-subtle);border-radius:var(--radius-md);font-size:13px;line-height:1.3;text-align:center;color:var(--text-secondary);position:relative}
+.sm-root{min-width:180px;padding:var(--space-3) var(--space-5);background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:400;font-size:16px}
+.sm-stem{width:1px;height:var(--space-5);background:var(--border-strong)}
+.sm-cols{width:100%;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:var(--space-2)}
+.sm-col{position:relative;padding-top:var(--space-5);display:flex;flex-direction:column}
+.sm-col::before{content:"";position:absolute;top:0;left:50%;width:1px;height:var(--space-5);background:var(--border-strong)}
+.sm-col::after{content:"";position:absolute;top:0;left:0;right:calc(-1 * var(--space-2));height:1px;background:var(--border-strong)}
+.sm-col:first-child::after{left:50%}
+.sm-cols--5{grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-4)}
+.sm-cols--5 .sm-col::after{right:calc(-1 * var(--space-4))}
+.sm-cols--5 .sm-col:last-child::after{right:50%}
+.sm-in--5{min-width:640px}
+.sm-in--5 .sm-n{font-size:14px;padding:var(--space-2) var(--space-3)}
+.sm-col:last-child::after{right:50%}
+.sm-l1{background:var(--surface-raised);border-color:var(--border-strong);color:var(--text-strong);font-weight:400}
+.sm-kids{position:relative;padding-top:var(--space-4);display:flex;flex-direction:column;gap:var(--space-2)}
+.sm-kids::before{content:"";position:absolute;top:0;left:50%;width:1px;height:var(--space-4);background:var(--border-strong)}
+.sm-dup::after{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.sm-dead{border-style:dashed}
+.sm-key{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5)}
+.sm-key .sw{display:inline-block}
+.sm-key .sw-dup{border-radius:50%;width:6px;height:6px;background:var(--accent)}
+.sm-key .sw-dead{border:var(--border-width) dashed var(--border-strong);background:transparent}
+.sm-hint{display:none}
+@media (max-width:1023px){.sm-hint{display:block}}
+.per-role{margin:0;font-size:14px;line-height:1.4;color:var(--text-muted)}
+.per blockquote{margin:var(--space-2) 0 0}
+.per blockquote p{margin:0;font-size:16px;line-height:1.6;font-weight:300;font-style:italic;color:var(--text-strong);text-wrap:pretty}
+.lede{margin:0;font-size:20px;font-weight:300;line-height:1.5;color:var(--text-secondary);max-width:46ch}
+.hmw{margin:0;font-family:var(--font-sub);font-weight:600;font-size:24px;line-height:1.25;color:var(--text-strong)}
+.stat{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-5);background:var(--surface);border:var(--border-width) solid var(--border-subtle);border-radius:var(--radius-md)}
+.stat-n{font-family:var(--font-display);letter-spacing:0.01em;font-weight:800;text-transform:uppercase;font-size:44px;line-height:1;color:var(--text-strong)}
+.stat-l{font-size:14px;line-height:1.5;color:var(--text-secondary)}
+.chart{margin:0;display:flex;flex-direction:column;gap:var(--space-5);padding:var(--space-6);background:var(--surface);border:var(--border-width) solid var(--border-subtle);border-radius:var(--radius-md)}
+.bar-row{display:flex;align-items:center;gap:var(--space-3)}
+.bar-track{flex:1;height:12px;background:var(--surface-raised);border-radius:var(--radius-pill);overflow:hidden}
+.bar-v{width:56px;text-align:right;font-size:12px;letter-spacing:.08em;color:var(--text-muted)}
+.key{display:inline-flex;align-items:center;gap:var(--space-2);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.sw{width:12px;height:12px;border-radius:2px}
+.cap{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--space-4);padding:var(--space-6) 0;border-top:var(--border-width) solid var(--border-subtle);border-bottom:var(--border-width) solid var(--border-subtle);text-decoration:none;color:var(--text-strong)}
+.next:hover{color:var(--accent)}
+.next:focus-visible{outline:var(--focus-width) solid var(--focus-ring);outline-offset:var(--focus-width)}
+.side{flex:1 1 100%;min-width:0;box-sizing:border-box;border-bottom:var(--border-width) solid var(--border-subtle)}
+.main{flex:1 1 0;min-width:0}
+@media (min-width:1024px){.side{flex:0 0 var(--sidebar-width);position:sticky;top:0;align-self:flex-start;border-bottom:0}.main{border-left:var(--border-width) solid var(--border-subtle)}}
+@media (min-width:1280px){.side{flex-basis:var(--sidebar-width-wide)}}
+</style>
+<style>
+/* AK monogram: 64px wide in the desktop sidebar, 48px below bp-lg */
+.ak-logo{width:48px}
+@media (min-width:1024px){.ak-logo{width:64px}}
+body{margin:0}
+@keyframes ak-nav-drop{from{clip-path:inset(0 0 100% 0);transform:translateY(-6px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes ak-nav-item{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+.sub-anim{animation:ak-nav-drop 420ms cubic-bezier(0,0,0.2,1) both}
+.sub-anim>li{animation:ak-nav-item 320ms cubic-bezier(0,0,0.2,1) both}
+.sub-anim>li:nth-child(1){animation-delay:80ms}
+.sub-anim>li:nth-child(2){animation-delay:120ms}
+.sub-anim>li:nth-child(3){animation-delay:160ms}
+.sub-anim>li:nth-child(4){animation-delay:200ms}
+.sub-anim>li:nth-child(5){animation-delay:240ms}
+.sub-anim>li:nth-child(6){animation-delay:280ms}
+}
+</style>
+<style>
+body{margin:0}
+</style>
+</head>
+<body style="margin:0">
+
+
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bg); color: var(--text-primary); font-family: var(--font-body); min-height: 100vh">
+<div class="side">
+
+
+<header style="box-sizing: border-box; width: 100%; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); background: var(--bg); color: var(--text-primary); font-family: var(--font-body)">
+<a href="/" aria-label="Archana Kannan, home" style="display: flex; flex-direction: column; gap: var(--space-1); margin: -12px 0 0 -12px; text-decoration: none; color: var(--text-strong); align-self: flex-start">
+<img class="ak-logo" src="/assets/93fcf5cad15b1735a685950d2f1301b5.png" alt="" width="64" height="49" style="display: block; height: auto; margin: 12px">
+<span class="ak-name" style="padding-left: 12px">Archana<br>Kannan</span>
+</a>
+<div style="display: flex; flex-direction: column; gap: var(--space-2)">
+<p style="margin: 0; font-family: var(--font-sub); font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--text-secondary)">UI/UX Designer</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted)">Where logic and instinct have to agree.</p>
+</div>
+<nav aria-label="Main" style="margin-left: calc(var(--space-4) * -1)">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1)">
+<li><a href="/" aria-current="false" style="display: inline-flex; align-items: center; min-height: var(--control-md); padding: 0 var(--space-4); box-sizing: border-box; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background-color var(--duration-fast), color var(--duration-fast); background: transparent; color: var(--text-muted); border: 1px solid transparent">Home</a></li>
+<li><a href="/portfolio" aria-current="false" style="display: inline-flex; align-items: center; min-height: var(--control-md); padding: 0 var(--space-4); box-sizing: border-box; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background-color var(--duration-fast), color var(--duration-fast); background: var(--surface-raised); color: var(--text-strong); border: 1px solid var(--border-strong)">Portfolio</a>
+
+<ul class="" aria-label="Case studies" style="list-style: none; margin: var(--space-2) 0 var(--space-2) var(--space-5); padding: 0; display: flex; flex-direction: column; border-left: var(--border-width) solid var(--border-subtle)">
+<li><a href="/wayatl" aria-current="false" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-muted)">WayATL</a></li>
+<li><a href="/laya" aria-current="false" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-muted)">LAYA</a></li>
+<li><a href="/accommodate" aria-current="page" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-strong); border-left-color: var(--text-strong)">SCAD Accommodate</a></li>
+<li><span aria-disabled="true" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-muted); cursor: default">MURK<span class="soon-tag">Soon</span></span></li>
+<li><span aria-disabled="true" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-muted); cursor: default">Infographic Design<span class="soon-tag">Soon</span></span></li>
+<li><a href="/jinx" aria-current="false" style="display: flex; align-items: center; min-height: 40px; margin-left: -1px; padding: 0 var(--space-4); border-left: 2px solid transparent; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--duration-fast), border-color var(--duration-fast); color: var(--text-muted)">Jinx</a></li>
+</ul>
+
+</li>
+<li><a href="/about" aria-current="false" style="display: inline-flex; align-items: center; min-height: var(--control-md); padding: 0 var(--space-4); box-sizing: border-box; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background-color var(--duration-fast), color var(--duration-fast); background: transparent; color: var(--text-muted); border: 1px solid transparent">About</a></li>
+<li><a href="/resume/Archana-Kannan-Resume.pdf" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-md); padding: 0 var(--space-4); box-sizing: border-box; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--text-muted); border: 1px solid transparent">Resume <svg class="ak-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">(opens PDF in a new tab)</span></a></li>
+</ul>
+</nav>
+<div style="display: flex; flex-direction: column; align-items: flex-start; padding-top: var(--space-6); border-top: var(--border-width) solid var(--border-subtle)">
+<a href="mailto:uxdesign@archanakannan.org" class="ak-btn ak-btn--secondary ak-btn--sm"><span>Get in touch</span><svg class="ak-icon ak-btn__icon-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</div>
+</header>
+
+</div>
+<main class="main" style="display: flex; flex-direction: column">
+
+<section class="pad" aria-label="Overview" style="padding-top: var(--space-6); display: flex; flex-direction: column; gap: var(--space-7)">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6)">
+<a class="ak-back" href="/portfolio"><svg class="ak-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>All work</a>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><span class="ak-tag ak-tag--neutral">UI/UX</span><span class="ak-tag ak-tag--neutral">Accessibility</span></div>
+<div class="ak-heading ak-heading--lg"><h1 class="ak-heading__title">SCAD Accommodate</h1><p class="ak-heading__sub">Accessibility at scale</p></div>
+</div>
+<div class="cols" style="align-items: start">
+<p class="lede">SCAD Accommodate is the online portal of the SCAD Office of Disability Resources, where students request accommodations, book testing rooms and get support. Yet nearly every student who used it ran into usability problems and struggled to find their way around. We rebuilt it from the ground up, rethinking its structure, its language and its look, so every student can get the support they need without having to ask for help finding&nbsp;it.</p>
+<dl class="ak-meta"><dt>Role</dt><dd>UI/UX Designer</dd><dt>Context</dt><dd>SCAD UXDG 360 ‘Information Architecture’ course project</dd><dt>Team</dt><dd>3</dd><dt>Duration</dt><dd>10 weeks · 2024</dd><dt>Toolkit</dt><dd>Figma</dd></dl>
+</div>
+<figure style="margin: 0; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-md); overflow: hidden; background: #0b1530"><img src="/assets/b95b3c803506ed64ec6067c1ad599d17.webp" alt="Laptop on a blue sofa showing the SCAD Accommodate portal: Welcome to SCAD Accommodate, with a list of what students can do and a Begin your intake button" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover"></figure>
+<nav aria-label="In this case study" style="display: flex; flex-wrap: wrap; gap: var(--space-2)">
+<a href="#problem" class="ak-btn ak-btn--secondary ak-btn--sm"><span>Problem</span></a>
+<a href="#research" class="ak-btn ak-btn--secondary ak-btn--sm"><span>Research</span></a>
+<a href="#ideation" class="ak-btn ak-btn--secondary ak-btn--sm"><span>Ideation</span></a>
+<a href="#prototyping" class="ak-btn ak-btn--secondary ak-btn--sm"><span>Prototyping</span></a>
+<a href="#testing" class="ak-btn ak-btn--secondary ak-btn--sm"><span>Testing</span></a>
+<a href="#solution" class="ak-btn ak-btn--secondary ak-btn--sm"><span>Solution</span></a>
+<a href="#reflection" class="ak-btn ak-btn--secondary ak-btn--sm"><span>Reflection</span></a>
+</nav>
+</section>
+
+<section id="problem" class="pad sec" aria-label="Problem">
+<div class="ak-heading ak-heading--sm"><p class="ak-heading__eyebrow">01 — Problem</p><h2 class="ak-heading__title">Barriers at the front door</h2></div>
+<section class="ak-case"><h3 class="ak-case__label">Context</h3><div class="ak-case__body">
+<p>For many students with disabilities, accommodations are what make college workable: a separate room to take a test, note-taking support, the right equipment. At SCAD, getting that support runs through one place: SCAD Accommodate, the online portal for the Office of Disability&nbsp;Resources.</p>
+<p>It’s where students request and renew accommodations, book time with support staff, reserve testing rooms and pull up their accommodation letters. In other words, it’s the front door to&nbsp;support.</p>
+<p>But that front door was hard to get through. The students who most need a clear, accessible experience were the ones navigating a confusing one, and the staff behind it were spending their time pointing students in the right direction. A tool meant to remove barriers had become one, and that’s what we set out to&nbsp;fix.</p>
+</div></section>
+<div class="cols">
+<section class="ak-case"><h3 class="ak-case__label">Problem statement</h3><div class="ak-case__body">
+<p class="lede" style="color: var(--text-strong); max-width: none">Students with disabilities depend on SCAD Accommodate to request accommodations, book support and reserve testing rooms, but its confusing structure and unclear language make that support hard to reach. Instead of removing barriers, the portal adds one, and students end up relying on staff just to find their way through&nbsp;it.</p>
+</div></section>
+<section class="ak-case"><h3 class="ak-case__label">How might we</h3><div class="ak-case__body">
+<p class="hmw">…re-architect the SCAD Accommodate website to improve usability and accessibility, especially for users with&nbsp;disabilities?</p>
+</div></section>
+</div>
+</section>
+
+<section id="research" class="pad sec" aria-label="Research">
+<div class="ak-heading ak-heading--sm"><p class="ak-heading__eyebrow">02 — Research</p><h2 class="ak-heading__title">Auditing, then asking</h2></div>
+<div class="cols">
+<section class="ak-case"><h3 class="ak-case__label">Primary research</h3><div class="ak-case__body">
+<ul style="margin: 0; padding-left: 20px"><li>Interviews with students who use SCAD Accommodate</li><li>Interview with Caitlin Rabold, Director of the Office of Disability Resources at SCAD</li><li>Survey distribution and data synthesis</li><li>Card sorting activity with SCAD students</li></ul>
+</div></section>
+<section class="ak-case"><h3 class="ak-case__label">Secondary research</h3><div class="ak-case__body">
+<ul style="margin: 0; padding-left: 20px"><li>Heuristic evaluation and audit of SCAD Accommodate</li><li>WCAG research and implementation</li><li>Assistive technology</li><li>UserWay, an AI-powered accessibility widget</li><li>Competitor research and analysis</li></ul>
+</div></section>
+</div>
+<div class="cols">
+<section class="ak-case"><h3 class="ak-case__label">Insight 01</h3><div class="ak-case__body"><h4 class="ins-h">Labels were the biggest barrier.</h4><p>Vague, repeated page names left users unsure where to go.</p><figure class="ins-q"><blockquote><p>“I could never tell what page I’m on. There were menus within menus…”</p></blockquote><figcaption>Anonymous SCAD student</figcaption></figure></div></section>
+<section class="ak-case"><h3 class="ak-case__label">Insight 02</h3><div class="ak-case__body"><h4 class="ins-h">Most users gave up instead of finishing.</h4><p><span class="ins-stat">63.6%</span> of survey participants were dissatisfied, and the confusing journey led most users to drop off mid-task.</p></div></section>
+<section class="ak-case"><h3 class="ak-case__label">Insight 03</h3><div class="ak-case__body"><h4 class="ins-h">The help already existed, but no one could find it.</h4><p>Staff had uploaded how-to videos, documents and resources, yet students still asked them for help.</p><figure class="ins-q"><blockquote><p>“…students still find it difficult finding them and always ask us for assistance.”</p></blockquote><figcaption>Caitlin Rabold, Director of the Office of Disability Resources</figcaption></figure></div></section>
+</div>
+<section class="ak-case per-head"><h3 class="ak-case__label">User journey: Finding SCAD Accommodate</h3><div class="ak-case__body">
+<p class="uj-body">This user journey follows how a user currently navigates to the platform. It is nested in SCAD’s student portal, and students need to be instructed on its location when finding it for the first time.</p>
+<figure class="uj">
+<video class="uj-v" src="/assets/a1d5147fc74e330ac0c83ebe06fc4044.mp4" poster="/assets/32995934fb4f58ad82d4e7abc10cbe4f.jpg" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Screen recording: a student navigating the MySCAD student portal to find SCAD Accommodate"></video>
+<figcaption class="cap">How users currently find the platform</figcaption>
+</figure>
+</div></section>
+<section class="ak-case per-head"><h3 class="ak-case__label">User personas</h3><div class="ak-case__body"><p class="lede">SCAD students and Office of Disability Resources staff</p></div></section>
+<div class="pers">
+<figure class="per"><img src="/assets/e086eb9907a2669784c057374c88b8cd.jpg" alt="Portrait of Samira, persona" loading="lazy"><h4 class="ins-h">Samira, 21</h4><p class="per-role">SCAD student, 3rd-year Architecture major</p><blockquote><p>“I feel pressured by the demand in my classes and internship applications, so I am seeking services that will help me manage my stress and aid in my academic journey.”</p></blockquote></figure>
+<figure class="per"><img src="/assets/c340bbf61d97cbaa2b187dd8035bf7be.jpg" alt="Portrait of Rebecca, persona" loading="lazy"><h4 class="ins-h">Rebecca, 37</h4><p class="per-role">Accommodation Support Specialist at SCAD</p><blockquote><p>“With the sheer volume of students needing varying kinds of support, I would strongly benefit from a system that would help me stay organized.”</p></blockquote></figure>
+<figure class="per"><img src="/assets/08684fcaf28bd3ab2293e78932894f08.jpg" alt="Portrait of Alex, persona" loading="lazy"><h4 class="ins-h">Alex, 19</h4><p class="per-role">SCAD student, 2nd-year Illustration major</p><blockquote><p>“I am diagnosed with ADHD and a few mental illnesses. I would like to work with SCAD to augment my learning experience and aid in my academic success.”</p></blockquote></figure>
+</div>
+<section class="ak-case per-head"><h3 class="ak-case__label">Current site map audit</h3><div class="ak-case__body"><p>This is an audit of SCAD Accommodate as it stands today. Mapping every page made the problems students described easy to see: menus that lead nowhere, unclear nomenclature, and labels like “Documents” and “Help” that repeat in different places. Nine top-level menus compete for attention, and Accommodation alone hides six pages beneath it.</p></div></section>
+<figure class="sm" aria-label="Current SCAD Accommodate site map">
+<p class="cap sm-hint">Scroll sideways to see the full map</p>
+<div class="sm-scroll"><div class="sm-in">
+<div class="sm-n sm-root">SCAD Accommodate</div>
+<div class="sm-stem"></div>
+<div class="sm-cols">
+<div class="sm-col"><div class="sm-n sm-l1">Home</div><div class="sm-kids"><div class="sm-n">News feed</div><div class="sm-n">Shortcuts</div></div></div>
+<div class="sm-col"><div class="sm-n sm-l1">Accommodation</div><div class="sm-kids"><div class="sm-n">Accessibility Request</div><div class="sm-n">Supplemental</div><div class="sm-n">Quarter Request</div><div class="sm-n">Letters</div><div class="sm-n">Equipment</div><div class="sm-n sm-dup">Documents</div></div></div>
+<div class="sm-col"><div class="sm-n sm-l1">Appointment</div><div class="sm-kids"><div class="sm-n">Request new appointment</div></div></div>
+<div class="sm-col"><div class="sm-n sm-l1 sm-dup">Documents</div><div class="sm-kids"><div class="sm-n">Approved documents</div><div class="sm-n">Pending documents</div><div class="sm-n sm-dup">Help</div></div></div>
+<div class="sm-col"><div class="sm-n sm-l1">Resources</div><div class="sm-kids"><div class="sm-n">Resource Library</div></div></div>
+<div class="sm-col"><div class="sm-n sm-l1 sm-dead">Surveys</div></div>
+<div class="sm-col"><div class="sm-n sm-l1">Testing Room</div><div class="sm-kids"><div class="sm-n">New booking request</div></div></div>
+<div class="sm-col"><div class="sm-n sm-l1">Profile</div><div class="sm-kids"><div class="sm-n">Personal</div><div class="sm-n">Academic</div><div class="sm-n">Privacy</div></div></div>
+<div class="sm-col"><div class="sm-n sm-l1">Account</div><div class="sm-kids"><div class="sm-n sm-dup">Help</div><div class="sm-n">Accessibility mode</div><div class="sm-n">Update my account</div></div></div>
+</div>
+</div></div>
+<figcaption class="sm-key"><span class="key"><span class="sw sw-dup"></span>Label used more than once</span><span class="key"><span class="sw sw-dead"></span>Menu with no pages beneath it</span></figcaption>
+</figure>
+</section>
+
+<section id="ideation" class="pad sec" aria-label="Ideation">
+<div class="ak-heading ak-heading--sm"><p class="ak-heading__eyebrow">03 — Ideation</p><h2 class="ak-heading__title">One step at a time</h2></div>
+<section class="ak-case"><h3 class="ak-case__label">Process</h3><div class="ak-case__body">
+<p>We synthesized everything from the research phase into one goal: a clean, easy-to-understand interface that still has visual appeal. Starting with sketches, we built a new information architecture with clearer navigation and plain, consistent names for every page.</p>
+</div></section>
+<figure style="margin: 0"><img src="/assets/7eb8992ad4fc6695d8212e70c9919f56.jpg" alt="Hand-drawn wireframe sketch of the redesigned SCAD Accommodate home page: logo, navigation, headline, body text, a Begin your intake button and a large image area" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1744 / 1290; border-radius: var(--radius-md)"></figure>
+<section class="ak-case per-head"><h3 class="ak-case__label">New and Improved Information Architecture</h3><div class="ak-case__body">
+<figure class="sm" aria-label="New SCAD Accommodate information architecture">
+<p class="cap sm-hint">Scroll sideways to see the full map</p>
+<div class="sm-scroll"><div class="sm-in sm-in--5">
+<div class="sm-n sm-root">SCAD Accommodate</div>
+<div class="sm-stem"></div>
+<div class="sm-cols sm-cols--5">
+<div class="sm-col"><div class="sm-n sm-l1">Accommodation</div><div class="sm-kids"><div class="sm-n">Accommodation Request</div><div class="sm-n">Quarterly Renewal</div><div class="sm-n">Letters Archive</div><div class="sm-n">Equipment</div><div class="sm-n">Note Taking Hub</div></div></div>
+<div class="sm-col"><div class="sm-n sm-l1">Appointment</div><div class="sm-kids"><div class="sm-n">Request New Appointment</div><div class="sm-n">View Requested Appointments</div><div class="sm-n">View Approved Appointments</div></div></div>
+<div class="sm-col"><div class="sm-n sm-l1">Documents and Assistance</div><div class="sm-kids"><div class="sm-n">Submit Documents Here</div><div class="sm-n">View Submitted Documents</div><div class="sm-n">Download and Fill Forms</div><div class="sm-n">Guides and Policies</div></div></div>
+<div class="sm-col"><div class="sm-n sm-l1">Book a Testing Room</div><div class="sm-kids"><div class="sm-n">New Booking Request</div><div class="sm-n">Pending Booking Requests</div><div class="sm-n">Approved Booking Requests</div></div></div>
+<div class="sm-col"><div class="sm-n sm-l1">Profile and Settings</div><div class="sm-kids"><div class="sm-n">Student Information</div><div class="sm-n">Notifications</div><div class="sm-n">Timezone</div></div></div>
+</div>
+</div></div>
+</figure>
+</div></section>
+</section>
+
+<section id="prototyping" class="pad sec" aria-label="Prototyping">
+<div class="ak-heading ak-heading--sm"><p class="ak-heading__eyebrow">04 — Prototyping</p><h2 class="ak-heading__title">The prototype in motion</h2></div>
+<section class="ak-case"><h3 class="ak-case__label">Prototype</h3><div class="ak-case__body">
+<p>A mid-fidelity Figma prototype that puts our new information architecture, page structure and naming into practice, with a first pass at the visual design.</p>
+</div></section>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: var(--space-3)">
+<video src="/assets/296cca96b81b02db113e5ec5d2f1dd82.mp4" poster="/assets/90f338d85e5c96e94ef9ebb9976e5a9f.jpg" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Mid-fi prototype walkthrough of the redesigned SCAD Accommodate home page, with Accommodation, Documents and Appointment navigation and a resource search" style="display: block; width: 100%; height: auto; aspect-ratio: 1920 / 1222; border-radius: var(--radius-md); background: var(--bg-sunken)"></video>
+<figcaption class="cap">Mid-Fi Prototype Walkthrough</figcaption>
+</figure>
+</section>
+
+<section id="testing" class="pad sec" aria-label="Testing">
+<div class="ak-heading ak-heading--sm"><p class="ak-heading__eyebrow">05 — Testing</p><h2 class="ak-heading__title">What testing told us</h2></div>
+<section class="ak-case"><h3 class="ak-case__label">Method</h3><div class="ak-case__body">
+<p>We ran moderated usability testing with SCAD students. Each participant used the prototype to complete a set of tasks and flows, so we could gauge usability, ease of access and whether the overall experience felt positive.</p>
+</div></section>
+<div class="ia-wrap" aria-label="Qualitative insight">
+<div class="jm-cap"><span class="jm-eyebrow">Qualitative insight</span><p class="jm-sub">Here is a summary of what we learned from moderated usability testing.</p></div>
+<div class="qi-grid qi-grid--3">
+<article class="qi-card">
+<div class="qi-top"><span class="qi-num">01</span><span class="qi-freq"><b>8</b> of 10 participants</span></div>
+<h4 class="qi-h">The visual design felt generic</h4>
+<p class="qi-p">Participants found the prototype’s visual design generic and unenjoyable.</p>
+<blockquote class="qi-q">“It feels very stock-imagey.”<cite>Usability test participant</cite></blockquote>
+<p class="qi-act"><span>What we changed</span>We refined the design system and the visual design for the final prototype.</p>
+</article>
+<article class="qi-card">
+<div class="qi-top"><span class="qi-num">02</span><span class="qi-freq"><b>7</b> of 10 participants</span></div>
+<h4 class="qi-h">The homepage search bar lacked context</h4>
+<p class="qi-p">Participants had no idea what they were meant to search for, so they skipped the search bar and used the navigation instead.</p>
+<blockquote class="qi-q">“I don’t know what I’m searching for; I’m just going to use the nav bar.”<cite>Usability test participant</cite></blockquote>
+<p class="qi-act"><span>What we changed</span>We removed the search bar from the homepage.</p>
+</article>
+<article class="qi-card">
+<div class="qi-top"><span class="qi-num">03</span><span class="qi-freq"><b>5</b> of 10 participants</span></div>
+<h4 class="qi-h">The new navigation made sense</h4>
+<p class="qi-p">Participants found the page names clearer and the prototype’s structure easy to understand.</p>
+<blockquote class="qi-q">“I feel like I can navigate this website by myself without help.”<cite>Usability test participant</cite></blockquote>
+<p class="qi-act"><span>What we changed</span>We kept the new information architecture as it was, since testing showed it worked.</p>
+</article>
+</div>
+</div>
+<div class="cols">
+<section class="ak-case"><h3 class="ak-case__label">Student participant 4</h3><div class="ak-case__body"><p style="font-size: 20px; font-weight: 300; font-style: italic">“This already feels like an improvement from the existing portal.”</p></div></section>
+<section class="ak-case"><h3 class="ak-case__label">Student participant 7</h3><div class="ak-case__body"><p style="font-size: 20px; font-weight: 300; font-style: italic">“I feel like this works well but could look better.”</p></div></section>
+</div>
+</section>
+
+<section id="solution" class="pad sec" aria-label="Solution">
+<div class="ak-heading ak-heading--sm"><p class="ak-heading__eyebrow">06 — Solution</p><h2 class="ak-heading__title">Accessible by default</h2></div>
+<img src="/assets/15f576d8d0cf8a77fb7b13356a66ce96.png" alt="The redesigned SCAD Accommodate home page on a phone and a laptop: a welcome headline, a checklist of what students can do in the portal, a quote from the Office of Disability Resources and a Begin your Intake button" style="display: block; width: 100%; height: auto; aspect-ratio: 2680 / 1392; border-radius: var(--radius-md); background: var(--bg-sunken)">
+<div class="cols">
+<section class="ak-case"><h3 class="ak-case__label">Five clear menus</h3><div class="ak-case__body"><p>Nine overlapping menus became five, each named for the job it does: Accommodation, Appointment, Documents and Assistance, Book a Testing Room, and Profile and Settings.</p></div></section>
+<section class="ak-case"><h3 class="ak-case__label">A guided first step</h3><div class="ak-case__body"><p>The home page lists what students can do in the portal and asks one question: is this your first time? Begin your Intake takes new students straight to their request.</p></div></section>
+<section class="ak-case"><h3 class="ak-case__label">Every request, tracked</h3><div class="ak-case__body"><p>Appointments, testing-room bookings and documents each show what is pending and what is approved, so students can check where things stand without asking staff.</p></div></section>
+</div>
+<div class="ia-wrap pw" aria-labelledby="pw-title">
+<div class="jm-cap"><span class="jm-eyebrow">Prototype walkthrough</span><h3 id="pw-title" class="jm-title">Every screen, start to finish</h3><p class="jm-sub">From requesting accommodations to updating a profile, here is each SCAD Accommodate flow in action.</p></div>
+<div class="pw-list">
+<div class="pw-row">
+<div class="pw-media"><video src="/assets/3190ef4e4919acb1618f553094c4ef79.mp4" poster="/assets/05207d99607e68420c0b12f2645d1e87.jpg" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="SCAD Accommodate prototype walkthrough: requesting accommodations, from the home page to the confirmation"></video></div>
+<div class="pw-text"><span class="pw-num">01</span><h4 class="pw-h">Accommodations</h4><p class="pw-p">From the home page, Begin your Intake opens a single request form for contact details and supporting documentation. Submitting confirms the request and tells students to allow two to three weeks for processing.</p></div>
+</div>
+<div class="pw-row">
+<div class="pw-media"><video src="/assets/e9a353c28b5dd8e65a82612fa9f200cd.mp4" poster="/assets/7b321d90285a373fb606f4bc4514e19b.jpg" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="SCAD Accommodate prototype walkthrough: booking an appointment and its confirmation"></video></div>
+<div class="pw-text"><span class="pw-num">02</span><h4 class="pw-h">Appointment</h4><p class="pw-p">Students choose the appointment type, date, location, staff member and time, then check availability. The confirmation shows who they are meeting, when and where.</p></div>
+</div>
+<div class="pw-row">
+<div class="pw-media"><video src="/assets/585fe9e7126611475e942d638f01f7f4.mp4" poster="/assets/9a3863db0d6ef7aea5eab1c9cdd16b24.jpg" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="SCAD Accommodate prototype walkthrough: submitting a document and its confirmation"></video></div>
+<div class="pw-text"><span class="pw-num">03</span><h4 class="pw-h">Documents</h4><p class="pw-p">Students pick a document type, upload the file and submit. A confirmation sets expectations for processing time and leads back home.</p></div>
+</div>
+<div class="pw-row">
+<div class="pw-media"><video src="/assets/bb3f755d7f5144d04c925adc401ae2ff.mp4" poster="/assets/389f7b25d32733a823fc5b49753811ae.jpg" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="SCAD Accommodate prototype walkthrough: the Profile and Settings page"></video></div>
+<div class="pw-text"><span class="pw-num">04</span><h4 class="pw-h">Profile</h4><p class="pw-p">Profile and Settings keeps a student’s details, language, timezone and email addresses together, all editable in one place.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="reflection" class="pad sec" aria-label="Reflection">
+<div class="ak-heading ak-heading--sm"><p class="ak-heading__eyebrow">07 — Reflection</p><h2 class="ak-heading__title">What I’d carry forward</h2></div>
+<div class="cols">
+<p class="refl-big">Good structure is the first accommodation.</p>
+<div class="ak-case__body" style="max-width: var(--measure)">
+<p>SCAD Accommodate taught me that accessibility starts long before visual design. The help students needed already existed; it was buried under nine overlapping menus and page names that said very little. Rebuilding the information architecture, from card sorting to a five-menu site map, did more for usability than any single screen.</p>
+<p>Testing kept us honest. Students trusted the new navigation but told us plainly that the visuals felt generic, a reminder that a clear structure still has to feel made for the people using it. With more time, I would test the final design with students who use assistive technology, and work with the Office of Disability Resources to see whether fewer students need to ask staff for help.</p>
+</div>
+</div>
+</section>
+
+<section class="pad sec" aria-label="Next project">
+<a class="next" href="/jinx"><span style="display: flex; flex-direction: column; gap: var(--space-3)"><span class="cap">Next project</span><span style="font-family: var(--font-display); font-weight: 800; font-size: clamp(44px,4.6vw,64px); line-height: .98; letter-spacing: 0.01em; text-transform: uppercase">Jinx</span></span><svg class="ak-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</section>
+
+
+
+<footer id="connect" aria-label="Let’s connect" style="box-sizing: border-box; width: 100%; margin-top: var(--space-9); padding: var(--space-9) clamp(24px,5vw,80px) var(--space-7); display: flex; flex-direction: column; gap: var(--space-7); background: var(--bg-sunken); border-top: var(--border-width) solid var(--border-subtle); color: var(--text-primary); font-family: var(--font-body)">
+<div class="ak-heading ak-heading--lg"><h2 class="ak-heading__title">Let’s connect</h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-7) clamp(40px,5vw,80px); align-items: stretch">
+<div style="min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5)">
+<p style="margin: -6px 0 0; font-size: 20px; font-weight: 300; line-height: 1.5; color: var(--text-secondary); max-width: 40ch">Have an idea, a question or just want to talk design? I’d love to hear from you.</p>
+<a href="mailto:uxdesign@archanakannan.org" target="_blank" rel="noopener noreferrer" aria-label="Email uxdesign@archanakannan.org (opens a new message in your email)" style="align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-md); font-family: var(--font-sub); font-weight: 600; font-size: clamp(24px,2.4vw,32px); color: var(--text-strong); text-decoration: none; border-bottom: var(--border-width) solid var(--accent); padding-bottom: var(--space-1)">uxdesign@archanakannan.org <svg class="ak-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</div>
+<ul aria-label="Profiles" style="min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-bottom: var(--border-width) solid var(--border-subtle)">
+<li><a href="https://www.linkedin.com/in/archanakannanuxd/" target="_blank" rel="noopener noreferrer" style="display: flex; justify-content: space-between; align-items: center; min-height: var(--space-8); border-top: var(--border-width) solid var(--border-subtle); color: var(--text-primary); text-decoration: none; font-size: 12px; letter-spacing: .08em; text-transform: uppercase">LinkedIn <span style="color: var(--accent); display: inline-flex"><svg class="ak-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></li>
+<li><a href="https://www.behance.net/archana_kannan" target="_blank" rel="noopener noreferrer" style="display: flex; justify-content: space-between; align-items: center; min-height: var(--space-8); border-top: var(--border-width) solid var(--border-subtle); color: var(--text-primary); text-decoration: none; font-size: 12px; letter-spacing: .08em; text-transform: uppercase">Behance <span style="color: var(--accent); display: inline-flex"><svg class="ak-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></li>
+<li><a href="https://www.instagram.com/arxhie.ux/" target="_blank" rel="noopener noreferrer" style="display: flex; justify-content: space-between; align-items: center; min-height: var(--space-8); border-top: var(--border-width) solid var(--border-subtle); color: var(--text-primary); text-decoration: none; font-size: 12px; letter-spacing: .08em; text-transform: uppercase">Instagram <span style="color: var(--accent); display: inline-flex"><svg class="ak-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></li>
+</ul>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); justify-content: space-between; align-items: center; padding-top: var(--space-5); border-top: var(--border-width) solid var(--border-subtle)">
+<p style="margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted)">© 2026 Archana Kannan</p>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 0 var(--space-5)">
+<a href="/" style="display: inline-flex; align-items: center; min-height: var(--control-md); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); text-decoration: none">Home</a>
+<a href="/portfolio" style="display: inline-flex; align-items: center; min-height: var(--control-md); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); text-decoration: none">Portfolio</a>
+<a href="/about" style="display: inline-flex; align-items: center; min-height: var(--control-md); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); text-decoration: none">About</a>
+</nav>
+</div>
+</footer>
+
+</main>
+</div>
+
+</body>
+</html>
