@@ -88,6 +88,54 @@ body{margin:0}
 .sub-anim>li:nth-child(5){animation-delay:240ms}
 .sub-anim>li:nth-child(6){animation-delay:280ms}
 }
+/* ---- Mobile / tablet (<1024px): compact bar + burger menu. Desktop (>=1024px) is untouched. ---- */
+.akm{display:none}
+@media (max-width:1023px){
+.akd{display:none !important}
+.akm{display:block}
+.side{position:sticky;top:0;z-index:40}
+html:has(.akm-menu[open]){overflow:hidden}
+}
+.akm-bar{box-sizing:border-box;height:72px;padding:0 var(--space-5);display:flex;align-items:center;justify-content:space-between;background:var(--bg)}
+.akm-home{display:flex;align-items:center;min-height:44px;margin-left:-4px;padding:0 4px;border-radius:var(--radius-sm)}
+.akm-home img{display:block;height:auto}
+.akm-menu>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;border-radius:var(--radius-pill);color:var(--text-strong);-webkit-tap-highlight-color:transparent}
+.akm-menu>summary::-webkit-details-marker{display:none}
+.akm-menu>summary:focus-visible,.akm-home:focus-visible{outline:2px solid var(--text-strong);outline-offset:2px}
+.akm-burger{position:relative;width:22px;height:14px}
+.akm-burger>span{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:currentColor;transition:transform var(--duration-base) var(--ease-standard),opacity var(--duration-fast) var(--ease-standard)}
+.akm-burger>span:nth-child(1){top:0}
+.akm-burger>span:nth-child(2){top:6px}
+.akm-burger>span:nth-child(3){top:12px}
+.akm-menu[open] .akm-burger>span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.akm-menu[open] .akm-burger>span:nth-child(2){opacity:0}
+.akm-menu[open] .akm-burger>span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.akm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.akm-panel{position:fixed;left:0;right:0;top:72px;height:calc(100dvh - 72px);box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-4);background:var(--bg);border-top:var(--border-width) solid var(--border-subtle);font-family:var(--font-body)}
+.akm-nav>ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-1)}
+.akm-top{display:inline-flex;align-items:center;gap:var(--space-2);min-height:40px;font-family:var(--font-sub);font-weight:600;font-size:24px;line-height:1.2;text-decoration:none;color:var(--text-muted);transition:color var(--duration-fast)}
+.akm-top[aria-current="page"],.akm-top.is-on{color:var(--text-strong)}
+.akm-sub{list-style:none;margin:var(--space-1) 0 var(--space-2);padding:0;display:flex;flex-direction:column;border-left:var(--border-width) solid var(--border-subtle)}
+.akm-sub a{display:flex;align-items:center;min-height:36px;margin-left:-1px;padding:0 var(--space-4);border-left:2px solid transparent;font-size:16px;line-height:1.3;text-decoration:none;color:var(--text-muted)}
+.akm-sub a[aria-current="page"]{color:var(--text-strong);border-left-color:var(--text-strong)}
+.akm-id{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-1);padding-bottom:var(--space-4);border-bottom:var(--border-width) solid var(--border-subtle)}
+.akm-id p{margin:0}
+.akm-name{display:block;margin-bottom:var(--space-1);color:var(--text-strong);text-decoration:none;border-radius:var(--radius-sm)}
+.akm-name:focus-visible{outline:2px solid var(--text-strong);outline-offset:4px}
+.akm-foot{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-5);padding-top:var(--space-4);border-top:var(--border-width) solid var(--border-subtle)}
+.akm-foot p{margin:0}
+/* shorter screens (phone browsers with toolbars showing): compact rhythm so the whole menu fits */
+@media (max-height:760px){
+.akm-panel{padding:var(--space-4) var(--space-5);gap:var(--space-3)}
+.akm-id{padding-bottom:var(--space-3)}
+.akm-top{min-height:36px}
+.akm-sub a{min-height:32px}
+.akm-foot{padding-top:var(--space-3)}
+}
+@media (prefers-reduced-motion: no-preference){
+.akm-menu[open] .akm-panel{animation:akm-in var(--duration-base) var(--ease-enter) both}
+}
+@keyframes akm-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 </style>
 <style>
 body{margin:0}
@@ -100,7 +148,7 @@ body{margin:0}
 <div class="side">
 
 
-<header style="box-sizing: border-box; width: 100%; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); background: var(--bg); color: var(--text-primary); font-family: var(--font-body)">
+<header class="akd" style="box-sizing: border-box; width: 100%; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); background: var(--bg); color: var(--text-primary); font-family: var(--font-body)">
 <a href="/" aria-label="Archana Kannan, home" style="display: flex; flex-direction: column; gap: var(--space-1); margin: -12px 0 0 -12px; text-decoration: none; color: var(--text-strong); align-self: flex-start">
 <img class="ak-logo" src="/assets/93fcf5cad15b1735a685950d2f1301b5.png" alt="" width="64" height="49" style="display: block; height: auto; margin: 12px">
 <span class="ak-name" style="padding-left: 12px">Archana<br>Kannan</span>
@@ -132,6 +180,40 @@ body{margin:0}
 <a href="mailto:uxdesign@archanakannan.org" class="ak-btn ak-btn--secondary ak-btn--sm"><span>Get in touch</span><svg class="ak-icon ak-btn__icon-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
 </div>
 </header>
+<div class="akm" style="color: var(--text-primary); font-family: var(--font-body)">
+<div class="akm-bar">
+<a class="akm-home" href="/" aria-label="Archana Kannan, home"><img src="/assets/93fcf5cad15b1735a685950d2f1301b5.png" alt="" width="48" height="37"></a>
+<details class="akm-menu">
+<summary aria-label="Menu"><span class="akm-burger" aria-hidden="true"><span></span><span></span><span></span></span></summary>
+<div class="akm-panel">
+<div class="akm-id">
+<a class="akm-name" href="/" aria-label="Archana Kannan, home"><span class="ak-name">Archana<br>Kannan</span></a>
+<p style="font-family: var(--font-sub); font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--text-secondary)">UI/UX Designer</p>
+<p style="font-size: 14px; line-height: 1.5; color: var(--text-muted)">Where logic and instinct have to agree.</p>
+</div>
+<nav class="akm-nav" aria-label="Main">
+<ul>
+<li><a class="akm-top is-on" href="/portfolio" aria-current="page">Portfolio</a>
+<ul class="akm-sub sub-anim" aria-label="Case studies">
+<li><a href="/wayatl" aria-current="false">WayATL</a></li>
+<li><a href="/laya" aria-current="false">LAYA</a></li>
+<li><a href="/accommodate" aria-current="false">SCAD Accommodate</a></li>
+<li><a href="/murk" aria-current="false">MURK</a></li>
+<li><a href="/infographics" aria-current="false">Infographic Design</a></li>
+<li><a href="/jinx" aria-current="false">Jinx</a></li>
+</ul>
+</li>
+<li><a class="akm-top" href="/about" aria-current="false">About</a></li>
+<li><a class="akm-top" href="/resume/Archana-Kannan-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume <svg class="ak-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg><span class="akm-sr">(opens PDF in a new tab)</span></a></li>
+</ul>
+</nav>
+<div class="akm-foot">
+<a href="mailto:uxdesign@archanakannan.org" class="ak-btn ak-btn--secondary"><span>Get in touch</span><svg class="ak-icon ak-btn__icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</details>
+</div>
+</div>
 
 </div>
 <main class="main" style="display: flex; flex-direction: column">
